@@ -77,7 +77,7 @@ function setupIncidentDeck() {
     <button class="deck-button deck-prev" type="button" aria-label="이전 단계">← 이전</button>
     <div class="deck-progress-wrap">
       <span class="deck-counter"></span>
-      <div class="deck-progress" role="progressbar" aria-valuemin="1" aria-valuemax="${slides.length}"><i></i></div>
+      <div class="deck-progress" role="progressbar" aria-label="읽기 진행" aria-valuemin="1" aria-valuemax="${slides.length}"><i></i></div>
     </div>
     <button class="deck-button deck-next" type="button" aria-label="다음 단계">다음 →</button>`;
   layout.insertBefore(controls, article);
@@ -97,7 +97,12 @@ function setupIncidentDeck() {
       slide.hidden = !active;
       slide.classList.toggle("is-active", active);
     });
-    navLinks.forEach((link) => link.classList.toggle("is-active", link.hash === `#${slides[current].id}`));
+    navLinks.forEach((link) => {
+      const active = link.hash === `#${slides[current].id}`;
+      link.classList.toggle("is-active", active);
+      if (active) link.setAttribute("aria-current", "step");
+      else link.removeAttribute("aria-current");
+    });
     counter.textContent = `${String(current + 1).padStart(2, "0")} / ${String(slides.length).padStart(2, "0")} · ${slides[current].querySelector("h2")?.textContent || ""}`;
     progress.setAttribute("aria-valuenow", String(current + 1));
     progressBar.style.width = `${((current + 1) / slides.length) * 100}%`;
@@ -177,23 +182,30 @@ function setupDragTrack() {
     startScroll = track.scrollLeft;
     pointerId = event.pointerId;
     moved = false;
-    track.setPointerCapture(event.pointerId);
-    track.classList.add("is-dragging");
   });
   track.addEventListener("pointermove", (event) => {
     if (pointerId !== event.pointerId) return;
     const distance = event.clientX - startX;
-    if (Math.abs(distance) > 6) moved = true;
+    if (!moved) {
+      if (Math.abs(distance) <= 6) return;
+      moved = true;
+      track.setPointerCapture(event.pointerId);
+      track.classList.add("is-dragging");
+    }
     track.scrollLeft = startScroll - distance;
   });
-  const finishDrag = () => {
+  const finishDrag = (event) => {
+    if (pointerId !== event.pointerId) return;
     track.classList.remove("is-dragging");
     pointerId = null;
   };
   track.addEventListener("pointerup", finishDrag);
   track.addEventListener("pointercancel", finishDrag);
+  track.addEventListener("pointerleave", (event) => {
+    if (!moved) finishDrag(event);
+  });
   track.addEventListener("click", (event) => {
-    if (!moved) return;
+    if (!moved || event.detail === 0) return;
     event.preventDefault();
     event.stopPropagation();
     moved = false;

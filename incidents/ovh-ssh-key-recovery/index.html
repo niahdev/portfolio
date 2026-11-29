@@ -3,14 +3,16 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101115">
   <meta name="description" content="OVH VPS에서 로컬 SSH 개인키 인증이 거부된 뒤 웹 콘솔로 접근을 복구한 기록">
   <title>OVH VPS SSH 키 복구 | 문제 해결 기록</title>
   <link rel="canonical" href="https://pt.niah.site/incidents/ovh-ssh-key-recovery/">
-  <link rel="stylesheet" href="../../style.css">
+  <link rel="stylesheet" href="../../style.css?v=20261130">
 </head>
 <body>
-<header class="nav-shell"><div class="wrap nav"><a class="logo" href="../../">PARK<i>.KUNRYUL</i></a><nav class="nav-links" aria-label="주요 탐색"><a href="../../systems/">Systems</a><a href="../">Incidents</a><a href="../../lab/">Lab</a></nav><div class="nav-actions"><a class="btn" href="../../troubleshooting/">← Troubleshooting</a><a class="btn primary" href="../../systems/">Systems →</a></div></div></header>
-<main>
+<a class="skip-link" href="#main-content">본문으로 건너뛰기</a>
+<header class="nav-shell"><div class="wrap nav"><a class="logo" href="../../" aria-label="park.kunryul 포트폴리오 홈">park.kunryul</a><nav class="nav-links" aria-label="주요 탐색"><a href="../../systems/">Systems</a><a href="../">Incidents</a><a href="../../lab/">Lab</a></nav><div class="nav-actions"><a class="btn" href="../../troubleshooting/">← Troubleshooting</a><a class="btn primary" href="../../systems/">Systems →</a></div></div></header>
+<main id="main-content" tabindex="-1">
   <section class="article-hero"><div class="wrap"><div class="breadcrumb"><a href="../../">Portfolio</a> / <a href="../">Incidents</a> / OVH SSH Recovery</div><div class="incident-kicker"><span class="incident-badge blue">INCIDENT 03</span><span>2026.07</span><span>OVHcloud VPS</span><span>Server Access · Linux</span></div><h1>OVH VPS의<br><span class="gradient">SSH 개인키 인증 복구</span></h1><p>기존 로컬 개인키 인증이 거부돼 배포 서버에 접근할 수 없었던 상황에서, OVH 제공 콘솔을 비상 경로로 사용해 공개키를 다시 등록한 사례입니다.</p><div class="detail-meta"><span class="status-resolved">Resolved</span><span>Linux</span><span>SSH</span><span>OVHcloud</span><span>Access Recovery</span></div></div></section>
 
   <div class="wrap article-layout incident-article-layout" id="incident-deck">
@@ -33,6 +35,6 @@ Permission denied (publickey)</code></pre><div class="evidence-box">IP, 공개�
   </div>
 </main>
 <footer><div class="wrap footer-row"><span>© 2026 Park Kunryul.</span><span>Incident 03 · Resolved</span></div></footer>
-<script src="../../site.js" defer></script>
+<script src="../../site.js?v=20261130" defer></script>
 </body>
 </html>

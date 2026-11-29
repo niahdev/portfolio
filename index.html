@@ -4,157 +4,161 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="백엔드 개발자 박건률의 프로젝트와 서버 운영 기록">
+  <meta name="theme-color" content="#101115">
   <title>박건률 | Backend / Server</title>
   <link rel="canonical" href="https://pt.niah.site/">
-  <link rel="stylesheet" href="./style.css">
-  <link rel="stylesheet" href="./home.css">
+  <link rel="stylesheet" href="./style.css?v=20261130">
+  <link rel="stylesheet" href="./home.css?v=20261130">
 </head>
-<body class="bench-home">
-<header class="bench-header">
-  <a class="bench-brand" href="#top" aria-label="처음으로">PK<span>.</span></a>
-  <nav aria-label="주요 메뉴">
-    <a href="#work">Projects</a>
-    <a href="#troubleshooting">Troubleshooting</a>
-    <a href="#stack">Stack</a>
-  </nav>
-  <a class="header-github" href="https://github.com/niahdev" target="_blank" rel="noreferrer">GitHub ↗</a>
+<body class="portfolio-home">
+<a class="skip-link" href="#top">본문으로 건너뛰기</a>
+<header class="nav-shell">
+  <div class="wrap nav">
+    <a class="logo" href="./" aria-label="park.kunryul 포트폴리오 홈">park.kunryul</a>
+    <nav class="nav-links" aria-label="주요 메뉴">
+      <a href="#work">프로젝트</a>
+      <a href="#troubleshooting">운영 기록</a>
+      <a href="#stack">기술 스택</a>
+    </nav>
+    <div class="nav-actions">
+      <a class="btn" href="https://github.com/niahdev" target="_blank" rel="noreferrer">GitHub <span aria-hidden="true">↗</span></a>
+    </div>
+  </div>
 </header>
 
-<main id="top">
-  <section class="bench-hero">
-    <div class="bench-wrap hero-main">
-      <div class="hero-name">
-        <p>BACKEND · SERVER · DEVOPS</p>
-        <h1>박건률</h1>
-      </div>
-      <div class="hero-description">
-        <h2>웹 서비스를 만들고<br>서버에 직접 올립니다.</h2>
-        <p>niah.site와 gif.niah.site를 운영하고 있습니다. 두 서비스 모두 한 대의 OVHcloud VPS에서 돌아갑니다.</p>
-        <div class="hero-links">
-          <a class="solid-link" href="#work">프로젝트 보기</a>
-          <button class="email-reveal" type="button">이메일 보기</button>
-        </div>
+<main id="top" tabindex="-1">
+  <section class="wrap home-hero" aria-labelledby="home-title">
+    <div class="hero-intro">
+      <p class="home-label"><span aria-hidden="true">$</span> Backend / Server / DevOps</p>
+      <h1 id="home-title">박건률</h1>
+      <p class="hero-statement">웹 서비스를 만들고<br>서버에 직접 올립니다.</p>
+      <p class="hero-description">두 개의 공개 서비스를<br class="desktop-break"> OVHcloud VPS에서 운영합니다.</p>
+      <div class="hero-actions">
+        <a class="btn primary" href="#work">프로젝트 보기 <span aria-hidden="true">↘</span></a>
+        <button class="btn email-reveal" type="button" hidden>이메일 보기</button>
       </div>
     </div>
-    <div class="bench-wrap fact-strip" aria-label="현재 운영 환경">
-      <div><b>02</b><span>PUBLIC SERVICES</span></div>
-      <div><b>01</b><span>OVHCLOUD VPS</span></div>
-      <div><b>K3s</b><span>CLUSTER RUNTIME</span></div>
-      <div><b>GitHub Actions</b><span>DEPLOYMENT</span></div>
-    </div>
+    <figure class="topology" id="architecture" aria-labelledby="topology-title">
+      <figcaption class="topology-header">
+        <span class="topology-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span id="topology-title">production.topology</span>
+        <span class="topology-host">OVHcloud VPS</span>
+      </figcaption>
+      <div class="topology-grid">
+        <p class="ingress-node">Traefik · HTTPS</p>
+        <div class="topology-branch" aria-hidden="true"><span></span><span></span></div>
+        <ul class="topology-services" aria-label="배포한 공개 서비스">
+          <li><a href="#er-dodge">ER-Dodge <span aria-hidden="true">↘</span></a></li>
+          <li><a href="#gif-lower">gif_lower <span aria-hidden="true">↘</span></a></li>
+        </ul>
+        <a class="topology-details" href="./systems/">K3s · GitHub Actions <span aria-hidden="true">↗</span><span class="sr-only"> 서비스 구성 보기</span></a>
+      </div>
+    </figure>
   </section>
 
-  <section class="bench-section work-section" id="work">
-    <div class="bench-wrap">
-      <div class="bench-heading">
-        <p>01 / PROJECTS</p>
-        <h2>직접 만들고<br>운영하는 서비스</h2>
-        <span>기능보다 내가 맡은 작업과 서버에서 어떻게 돌아가는지를 중심으로 정리했습니다.</span>
-      </div>
+  <section class="wrap home-section" id="work" aria-labelledby="work-title">
+    <span class="anchor-alias" id="services"></span>
+    <span class="anchor-alias" id="systems"></span>
+    <div class="home-heading">
+      <div><p class="home-label">Projects</p><h2 id="work-title">직접 만들고 운영하는 서비스</h2></div>
+      <p>요청이 들어온 뒤 서버가 하는 일과<br class="desktop-break"> 운영 중에 해결한 문제를 정리했습니다.</p>
+    </div>
 
-      <article class="case-card">
-        <div class="case-copy">
-          <p class="case-kicker">PUBLIC SERVICE · GAME DATA</p>
-          <h3>ER-Dodge</h3>
-          <p class="case-summary">게임 전적과 기준 데이터를 같은 형태로 정리한 뒤 비교해, 다음 경기에서 바꿀 행동을 보여주는 서비스입니다.</p>
-          <dl class="case-list">
-            <div><dt>만든 것</dt><dd>외부 데이터 수집·정규화, 전적 비교 로직, 결과 API와 화면</dd></div>
-            <div><dt>장애 대응</dt><dd>외부 API 실패 시 마지막 정상 캐시와 번들 데이터 사용</dd></div>
-            <div><dt>운영</dt><dd>컨테이너 이미지, K3s Deployment, Traefik HTTPS Ingress</dd></div>
-          </dl>
-          <div class="tech-line">Node.js / External API / K3s / Traefik</div>
-          <div class="case-links"><a href="./project-er-dodge.html">자세히 보기 →</a><a href="https://niah.site/" target="_blank" rel="noreferrer">서비스 ↗</a><a href="https://github.com/niahdev/er-dodge" target="_blank" rel="noreferrer">코드 ↗</a></div>
+    <div class="work-grid">
+      <article class="work-card work-er" id="er-dodge">
+        <div class="work-intro">
+          <h3><a href="./project-er-dodge.html"><span aria-hidden="true">&lt;</span>ER-Dodge<span aria-hidden="true"> /&gt;</span></a></h3>
+          <p class="work-domain"><a href="https://niah.site/" target="_blank" rel="noreferrer">niah.site <span aria-hidden="true">↗</span></a></p>
         </div>
-        <div class="case-diagram" aria-label="ER-Dodge 처리 구조">
-          <p>REQUEST / DATA FLOW</p>
-          <div class="diagram-row"><span>01</span><b>Client</b><small>분석 요청</small></div>
-          <i>↓</i>
-          <div class="diagram-row"><span>02</span><b>Traefik</b><small>HTTPS · Ingress</small></div>
-          <i>↓</i>
-          <div class="diagram-row"><span>03</span><b>Node.js</b><small>수집 · 정규화 · 비교</small></div>
-          <i>↓</i>
-          <div class="diagram-split"><span>External API</span><span>Cache</span><span>Fallback data</span></div>
+        <p class="work-summary">게임 전적과 기준 데이터를 비교해 다음 경기에서 바꿀 행동을 보여주는 서비스입니다.</p>
+        <ol class="work-flow" aria-label="전적 분석 흐름">
+          <li>분석 요청</li><li>전적 정규화</li><li>결과 비교</li>
+        </ol>
+        <dl class="work-facts">
+          <div><dt>구현</dt><dd>외부 데이터 수집·정규화, 비교 로직, 결과 API와 화면</dd></div>
+          <div><dt>장애 대응</dt><dd>외부 API 실패 시 마지막 정상 캐시와 번들 데이터 사용</dd></div>
+          <div><dt>배포</dt><dd>컨테이너 이미지, K3s Deployment, Traefik HTTPS Ingress</dd></div>
+        </dl>
+        <div class="work-footer">
+          <p>Node.js · External API · K3s</p>
+          <div><a href="./project-er-dodge.html" aria-label="ER-Dodge 상세 보기">상세 보기 <span aria-hidden="true">→</span></a><a href="https://github.com/niahdev/er-dodge" target="_blank" rel="noreferrer" aria-label="ER-Dodge 소스 코드">코드 <span aria-hidden="true">↗</span></a></div>
         </div>
       </article>
 
-      <article class="case-card reverse">
-        <div class="case-copy">
-          <p class="case-kicker">PUBLIC SERVICE · MEDIA PROCESSING</p>
-          <h3>gif_lower</h3>
-          <p class="case-summary">목표 파일 크기를 입력하면 팔레트, FPS, 해상도를 바꿔가며 조건에 맞는 GIF를 만드는 도구입니다.</p>
-          <dl class="case-list">
-            <div><dt>만든 것</dt><dd>파일 업로드, 압축 후보 탐색, 작업 상태 확인, 결과 다운로드</dd></div>
-            <div><dt>고친 문제</dt><dd>FFmpeg 동시 실행으로 서버가 느려져 작업 큐와 실행 수 제한 추가</dd></div>
-            <div><dt>운영</dt><dd>임시 파일 자동 정리, IP별 작업 제한, K3s·Traefik 배포</dd></div>
-          </dl>
-          <div class="tech-line">Node.js / FFmpeg / Job queue / K3s</div>
-          <div class="case-links"><a href="./project-gif-lower.html">자세히 보기 →</a><a href="https://gif.niah.site/" target="_blank" rel="noreferrer">서비스 ↗</a><a href="https://github.com/niahdev/gif_lower" target="_blank" rel="noreferrer">코드 ↗</a></div>
+      <article class="work-card work-gif" id="gif-lower">
+        <div class="work-intro">
+          <h3><a href="./project-gif-lower.html"><span aria-hidden="true">&lt;</span>gif_lower<span aria-hidden="true"> /&gt;</span></a></h3>
+          <p class="work-domain"><a href="https://gif.niah.site/" target="_blank" rel="noreferrer">gif.niah.site <span aria-hidden="true">↗</span></a></p>
         </div>
-        <div class="case-diagram" aria-label="gif_lower 작업 구조">
-          <p>COMPRESSION JOB</p>
-          <div class="diagram-row"><span>01</span><b>Upload</b><small>GIF · 목표 용량</small></div>
-          <i>↓</i>
-          <div class="diagram-row"><span>02</span><b>Queue</b><small>대기 · 동시 실행 제한</small></div>
-          <i>↓</i>
-          <div class="diagram-row"><span>03</span><b>FFmpeg</b><small>원본에서 후보 생성</small></div>
-          <i>↓</i>
-          <div class="diagram-split"><span>Palette</span><span>FPS</span><span>Resolution</span></div>
+        <p class="work-summary">팔레트, FPS, 해상도를 바꿔가며 목표 파일 크기에 맞는 GIF를 만드는 도구입니다.</p>
+        <ol class="work-flow" aria-label="GIF 압축 흐름">
+          <li>파일 업로드</li><li>작업 큐</li><li>FFmpeg 변환</li>
+        </ol>
+        <dl class="work-facts">
+          <div><dt>구현</dt><dd>파일 업로드, 압축 후보 탐색, 작업 상태 확인, 결과 다운로드</dd></div>
+          <div><dt>장애 대응</dt><dd>FFmpeg 동시 실행으로 인한 응답 지연을 작업 큐와 실행 수 제한으로 완화</dd></div>
+          <div><dt>운영</dt><dd>임시 파일 자동 정리, IP별 작업 제한, K3s·Traefik 배포</dd></div>
+        </dl>
+        <div class="work-footer">
+          <p>Node.js · FFmpeg · Job queue · K3s</p>
+          <div><a href="./project-gif-lower.html" aria-label="gif_lower 상세 보기">상세 보기 <span aria-hidden="true">→</span></a><a href="https://github.com/niahdev/gif_lower" target="_blank" rel="noreferrer" aria-label="gif_lower 소스 코드">코드 <span aria-hidden="true">↗</span></a></div>
         </div>
       </article>
     </div>
   </section>
 
-  <section class="bench-section trouble-section" id="troubleshooting">
-    <div class="bench-wrap">
-      <div class="bench-heading light-heading">
-        <p>02 / TROUBLESHOOTING</p>
-        <h2>운영 중에<br>막혔던 것</h2>
-        <span>나중에 기억을 꾸미지 않도록 당시 오류, 확인한 명령과 수정 내용을 따로 남겼습니다.</span>
+  <section class="home-band" id="troubleshooting" aria-labelledby="incidents-title">
+    <span class="anchor-alias" id="operations"></span>
+    <div class="wrap home-section home-split">
+      <div class="home-heading">
+        <div><p class="home-label">Troubleshooting</p><h2 id="incidents-title">운영 중에<br> 해결한 문제</h2></div>
+        <p>당시 오류, 확인한 명령, 수정한 내용을 기록했습니다.</p>
+        <a class="section-link" href="./incidents/">전체 운영 기록 <span aria-hidden="true">→</span></a>
       </div>
-      <div class="trouble-list">
-        <a href="./incidents/ffmpeg-concurrency/"><span>2026.07</span><div><b>FFmpeg 작업이 한꺼번에 실행됨</b><p>변환 요청과 무거운 프로세스 실행을 분리하고 큐에서 실행 수를 제한했습니다.</p></div><i>→</i></a>
-        <a href="./incidents/ovh-ssh-key-recovery/"><span>2026.07</span><div><b>OVH 서버의 SSH 키 인증이 거부됨</b><p>웹 콘솔로 서버에 들어가 공개키를 다시 등록하고 로컬 접속을 복구했습니다.</p></div><i>→</i></a>
-        <a href="./incidents/mysql-auto-increment/"><span>2026.07</span><div><b>MySQL INSERT가 기본키에서 실패함</b><p>코드와 실제 테이블 정의를 비교해 AUTO_INCREMENT 누락을 확인했습니다.</p></div><i>→</i></a>
-        <a href="./incidents/kubernetes-ingressclass/"><span>확인 중</span><div><b>RKE2 클러스터에 IngressClass가 없음</b><p>Controller 설치 여부와 외부 요청 경로부터 다시 확인하고 있습니다.</p></div><i>→</i></a>
-      </div>
+      <ul class="index-list">
+        <li><a href="./incidents/ffmpeg-concurrency/"><time datetime="2026-07">2026.07</time><div><h3>FFmpeg 작업이 한꺼번에 실행됨</h3><p>변환 요청을 작업 큐로 보내고 동시 실행 수를 제한했습니다.</p></div><span aria-hidden="true">→</span></a></li>
+        <li><a href="./incidents/ovh-ssh-key-recovery/"><time datetime="2026-07">2026.07</time><div><h3>OVH 서버의 SSH 키 인증이 거부됨</h3><p>웹 콘솔에서 공개키를 다시 등록해 로컬 접속을 복구했습니다.</p></div><span aria-hidden="true">→</span></a></li>
+        <li><a href="./incidents/mysql-auto-increment/"><time datetime="2026-07">2026.07</time><div><h3>MySQL INSERT가 기본키에서 실패함</h3><p>코드와 실제 테이블 정의를 비교해 AUTO_INCREMENT 누락을 확인했습니다.</p></div><span aria-hidden="true">→</span></a></li>
+        <li><a href="./incidents/kubernetes-ingressclass/"><span class="case-status">확인 중</span><div><h3>RKE2 클러스터에 IngressClass가 없음</h3><p>컨트롤러 설치 여부와 외부 요청 경로를 확인 중입니다.</p></div><span aria-hidden="true">→</span></a></li>
+      </ul>
     </div>
   </section>
 
-  <section class="bench-section stack-section" id="stack">
-    <div class="bench-wrap stack-layout">
-      <div class="bench-heading compact-heading">
-        <p>03 / STACK</p>
-        <h2>써 본 것과<br>확인 중인 것</h2>
-      </div>
-      <div class="stack-groups">
-        <div><b>애플리케이션</b><p>JavaScript · Node.js · MySQL · SQLite · REST API · FFmpeg</p></div>
-        <div><b>서버와 배포</b><p>Ubuntu · Docker · K3s · Kubernetes · Traefik · GitHub Actions · SSH</p></div>
-        <div><b>현재 확인 중</b><p>RKE2 · Argo CD</p></div>
-        <div><b>아직 사용하지 않음</b><p>Prometheus · Grafana</p></div>
-      </div>
+  <section class="wrap home-section home-split" id="stack" aria-labelledby="stack-title">
+    <div class="home-heading">
+      <div><p class="home-label">Stack</p><h2 id="stack-title">기술 스택</h2></div>
+      <a class="section-link" href="./lab/">인프라 실험 보기 <span aria-hidden="true">→</span></a>
     </div>
+    <dl class="stack-list">
+      <div><dt>애플리케이션</dt><dd>JavaScript · Node.js · MySQL · SQLite · REST API · FFmpeg</dd></div>
+      <div><dt>서버와 배포</dt><dd>Ubuntu · Docker · K3s · Kubernetes · Traefik · GitHub Actions · SSH</dd></div>
+      <div><dt>현재 확인 중</dt><dd>RKE2 · Argo CD</dd></div>
+      <div><dt>아직 사용하지 않음</dt><dd>Prometheus · Grafana</dd></div>
+    </dl>
   </section>
 
-  <section class="bench-section more-section">
-    <div class="bench-wrap more-layout">
-      <div><p>OTHER WORK</p><h2>그 밖의 작업</h2></div>
-      <div class="more-links">
-        <a href="./project-kiosk.html"><span>Student Progress Kiosk</span><small>MySQL · CRUD · 관리자 화면</small><i>→</i></a>
-        <a href="https://github.com/niahdev/assembly-tracker" target="_blank" rel="noreferrer"><span>Assembly Tracker</span><small>국회 공개 API · 데이터 정규화</small><i>↗</i></a>
-      </div>
-    </div>
+  <section class="wrap home-section home-split other-work" aria-labelledby="other-title">
+    <div class="home-heading"><div><p class="home-label">Other work</p><h2 id="other-title">그 밖의 작업</h2></div></div>
+    <ul class="index-list">
+      <li><a href="./project-kiosk.html"><div><h3>Student Progress Kiosk</h3><p>MySQL · CRUD · 관리자 화면</p></div><span aria-hidden="true">→</span></a></li>
+      <li><a href="https://github.com/niahdev/assembly-tracker" target="_blank" rel="noreferrer"><div><h3>Assembly Tracker</h3><p>국회 공개 API · 데이터 정규화</p></div><span aria-hidden="true">↗</span></a></li>
+    </ul>
   </section>
 
-  <section class="bench-contact">
-    <div class="bench-wrap">
-      <p>CONTACT</p>
-      <h2 id="contact-email">이메일 주소 보기</h2>
-      <div><button class="email-reveal" type="button">Email 확인</button><a href="https://github.com/niahdev" target="_blank" rel="noreferrer">GitHub ↗</a></div>
+  <section class="wrap home-section" id="contact" aria-labelledby="contact-title">
+    <div class="contact-panel">
+      <div><p class="home-label">Contact</p><h2 id="contact-title">연락하기</h2><p id="contact-email" aria-live="polite"></p></div>
+      <div class="contact-links">
+        <button class="btn primary email-reveal" type="button" hidden>이메일 보기</button>
+        <a class="btn" href="https://github.com/niahdev" target="_blank" rel="noreferrer">GitHub <span aria-hidden="true">↗</span></a>
+      </div>
     </div>
   </section>
 </main>
 
-<footer class="bench-footer"><div class="bench-wrap"><span>© 2026 Park Kunryul</span><span>Backend / Server</span></div></footer>
-<script src="./contact.js" defer></script>
+<footer class="site-footer">
+  <div class="wrap footer-row"><span>© 2026 Park Kunryul</span><nav aria-label="보조 메뉴"><a href="./systems/">서비스 구성</a><a href="./troubleshooting/">트러블슈팅</a><a href="./lab/">인프라 실험</a></nav><a href="#top">맨 위로 ↑</a></div>
+</footer>
+<script src="./contact.js?v=20261130" defer></script>
 </body>
 </html>

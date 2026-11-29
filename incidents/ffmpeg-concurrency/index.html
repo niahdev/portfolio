@@ -3,14 +3,16 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101115">
   <meta name="description" content="FFmpeg 동시 실행으로 발생한 서버 응답 지연과 작업 큐 적용 기록">
   <title>FFmpeg 동시 실행 부하 | 문제 해결 기록</title>
   <link rel="canonical" href="https://pt.niah.site/incidents/ffmpeg-concurrency/">
-  <link rel="stylesheet" href="../../style.css">
+  <link rel="stylesheet" href="../../style.css?v=20261130">
 </head>
 <body>
-<header class="nav-shell"><div class="wrap nav"><a class="logo" href="../../">PARK<i>.KUNRYUL</i></a><nav class="nav-links" aria-label="주요 탐색"><a href="../../systems/">Systems</a><a href="../">Incidents</a><a href="../../lab/">Lab</a></nav><div class="nav-actions"><a class="btn" href="../">← Incidents</a><a class="btn primary" href="https://github.com/niahdev/gif_lower" target="_blank" rel="noreferrer">GitHub ↗</a></div></div></header>
-<main>
+<a class="skip-link" href="#main-content">본문으로 건너뛰기</a>
+<header class="nav-shell"><div class="wrap nav"><a class="logo" href="../../" aria-label="park.kunryul 포트폴리오 홈">park.kunryul</a><nav class="nav-links" aria-label="주요 탐색"><a href="../../systems/">Systems</a><a href="../">Incidents</a><a href="../../lab/">Lab</a></nav><div class="nav-actions"><a class="btn" href="../">← Incidents</a><a class="btn primary" href="https://github.com/niahdev/gif_lower" target="_blank" rel="noreferrer">GitHub ↗</a></div></div></header>
+<main id="main-content" tabindex="-1">
   <section class="article-hero"><div class="wrap"><div class="breadcrumb"><a href="../../">Portfolio</a> / <a href="../">Incidents</a> / FFmpeg Concurrency</div><div class="incident-kicker"><span class="incident-badge">INCIDENT 01</span><span>2026.07</span><span>gif lower</span><span>Backend · Server Resource</span></div><h1>FFmpeg 동시 실행으로 인한<br><span class="gradient">서버 응답 지연</span></h1><p>CPU 사용량이 큰 변환 작업을 HTTP 요청과 분리하고, 동시 실행 수를 제한하도록 작업 구조를 변경한 사례입니다.</p><div class="detail-meta"><span class="status-resolved">Resolved</span><span>Node.js</span><span>FFmpeg</span><span>Job Queue</span><span>Docker</span></div></div></section>
 
   <div class="wrap article-layout incident-article-layout" id="incident-deck">
@@ -45,6 +47,6 @@ function runNextJob() {
   </div>
 </main>
 <footer><div class="wrap footer-row"><span>© 2026 Park Kunryul.</span><span>Incident 01 · Resolved</span></div></footer>
-<script src="../../site.js" defer></script>
+<script src="../../site.js?v=20261130" defer></script>
 </body>
 </html>

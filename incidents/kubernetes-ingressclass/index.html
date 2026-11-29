@@ -3,14 +3,16 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101115">
   <meta name="description" content="RKE2 Kubernetes 클러스터에서 IngressClass가 존재하지 않은 문제 분석 기록">
   <title>Kubernetes IngressClass 부재 | 문제 분석 기록</title>
   <link rel="canonical" href="https://pt.niah.site/incidents/kubernetes-ingressclass/">
-  <link rel="stylesheet" href="../../style.css">
+  <link rel="stylesheet" href="../../style.css?v=20261130">
 </head>
 <body>
-<header class="nav-shell"><div class="wrap nav"><a class="logo" href="../../">PARK<i>.KUNRYUL</i></a><nav class="nav-links" aria-label="주요 탐색"><a href="../../systems/">Systems</a><a href="../">Incidents</a><a href="../../lab/">Lab</a></nav><div class="nav-actions"><a class="btn" href="../">← Incidents</a><a class="btn primary" href="../../lab/">Infrastructure Lab →</a></div></div></header>
-<main>
+<a class="skip-link" href="#main-content">본문으로 건너뛰기</a>
+<header class="nav-shell"><div class="wrap nav"><a class="logo" href="../../" aria-label="park.kunryul 포트폴리오 홈">park.kunryul</a><nav class="nav-links" aria-label="주요 탐색"><a href="../../systems/">Systems</a><a href="../">Incidents</a><a href="../../lab/">Lab</a></nav><div class="nav-actions"><a class="btn" href="../">← Incidents</a><a class="btn primary" href="../../lab/">Infrastructure Lab →</a></div></div></header>
+<main id="main-content" tabindex="-1">
   <section class="article-hero"><div class="wrap"><div class="breadcrumb"><a href="../../">Portfolio</a> / <a href="../">Incidents</a> / Kubernetes IngressClass</div><div class="incident-kicker"><span class="incident-badge blue">INCIDENT 04</span><span>2026.08</span><span>RKE2 Lab</span><span>Infrastructure · Networking</span></div><h1>Kubernetes 클러스터에<br><span class="gradient">IngressClass가 존재하지 않은 문제</span></h1><p>Ingress YAML만 수정하지 않고 요청을 처리할 Controller와 클러스터 구성을 먼저 확인하며 원인 범위를 좁힌 기록입니다.</p><div class="detail-meta"><span class="status-investigating">Investigating</span><span>Kubernetes</span><span>RKE2</span><span>Ingress</span><span>Networking</span></div></div></section>
 
   <div class="wrap article-layout incident-article-layout" id="incident-deck">
@@ -46,6 +48,6 @@ kubectl describe ingress &lt;name&gt;</code></pre></div><p>두 묶음을 구분�
   </div>
 </main>
 <footer><div class="wrap footer-row"><span>© 2026 Park Kunryul.</span><span>Incident 04 · Investigating</span></div></footer>
-<script src="../../site.js" defer></script>
+<script src="../../site.js?v=20261130" defer></script>
 </body>
 </html>
