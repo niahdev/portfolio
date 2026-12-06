@@ -3,7 +3,6 @@
 Public portfolio of Park Kunryul (박건률). The site is primarily in Korean.
 
 - Portfolio and contact: https://pt.niah.site/
-- Resume: https://pt.niah.site/resume.html
 - GitHub: https://github.com/niahdev
 
 ## Projects
