@@ -230,12 +230,16 @@ main:focus { outline: none; }
 .home-split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2.4fr); gap: var(--gap); }
 .index-list { margin: 0; padding: 0; border-top: 1px solid var(--strong-rule); list-style: none; }
 .index-list a {
-  display: block;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px;
   padding: 16px 8px;
   border-bottom: 1px solid var(--rule);
 }
 .index-list h3 { font-size: 18px; line-height: 1.4; letter-spacing: -.025em; }
 .index-list p { margin-top: 4px; color: var(--body-ink); font-size: 14px; }
+.index-list a > span { color: var(--accent); }
 .index-list a:hover { background: var(--white); }
 .index-list a:hover h3 { text-decoration: underline; text-underline-offset: .25em; color: var(--accent); }
 .index-list a:active { background: var(--accent-soft); }
