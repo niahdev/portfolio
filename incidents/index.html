@@ -4,25 +4,57 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#101115">
-  <meta name="description" content="개발과 운영 과정에서 마주친 문제의 관찰, 분석, 해결과 재발 방지 기록">
+  <meta name="description" content="SSH 인증, FFmpeg 동시 실행, MySQL 기본키 문제의 해결 기록과 RKE2 IngressClass 조사 기록">
   <title>문제 해결 기록 | 박건률</title>
   <link rel="canonical" href="https://pt.niah.site/incidents/">
-  <link rel="stylesheet" href="../style.css?v=20261130">
+  <link rel="stylesheet" href="../style.css?v=20261206">
 </head>
 <body>
 <a class="skip-link" href="#main-content">본문으로 건너뛰기</a>
-<header class="nav-shell"><div class="wrap nav"><a class="logo" href="../" aria-label="park.kunryul 포트폴리오 홈">park.kunryul</a><nav class="nav-links" aria-label="주요 메뉴"><a href="../">About</a><a href="../systems/">Systems</a><a href="./" aria-current="page">Incidents</a><a href="../lab/">Lab</a><a href="../#contact">Contact</a></nav><div class="nav-actions"><a class="btn" href="../">← Portfolio</a><a class="btn primary" href="https://github.com/niahdev" target="_blank" rel="noreferrer">GitHub ↗</a></div></div></header>
+<header class="nav-shell">
+  <div class="wrap nav">
+    <a class="logo" href="../" aria-label="박건률 포트폴리오 홈">park.kunryul</a>
+    <nav class="nav-links" aria-label="주요 메뉴">
+      <a href="../#work">프로젝트</a>
+      <a href="./" aria-current="page">문제 해결</a>
+      <a href="../#contact">연락처</a>
+    </nav>
+    <div class="nav-actions"><a class="btn" href="../resume.html">이력서</a></div>
+  </div>
+</header>
 <main id="main-content" tabindex="-1">
-  <section class="page-hero"><div class="wrap"><div class="breadcrumb"><a href="../">Portfolio</a> / Incidents</div><div class="section-tag">Incidents &amp; Improvements</div><h1>문제가 생겼을 때,<br><span class="gradient">원인을 끝까지 추적합니다.</span></h1><p>개발과 운영 과정에서 마주친 문제를 관찰, 분석, 해결, 재발 방지의 순서로 기록합니다.</p></div></section>
-  <section class="page-section"><div class="wrap"><div class="subsection-head"><div><div class="section-tag">Incident Archive</div><h2>문제 해결 기록</h2></div><p>기록이 많아지기 전까지 필터 없이 사건의 핵심과 기술 태그만 보여줍니다.</p></div>
-    <div class="incident-list incident-list-expanded">
-      <a class="incident-list-card" href="./ffmpeg-concurrency/#incident-deck"><span class="incident-badge">INCIDENT 01 · SERVER RESOURCE</span><div><h2>FFmpeg 동시 실행으로 인한 서버 응답 지연</h2><p>GIF 변환 요청이 동시에 처리되면서 여러 FFmpeg 프로세스가 서버 CPU를 점유했습니다.</p><dl class="incident-facts"><div><dt>영향</dt><dd>API 응답 지연 위험</dd></div><div><dt>원인</dt><dd>요청마다 즉시 실행</dd></div><div><dt>조치</dt><dd>Queue·동시성 제한</dd></div><div><dt>결과</dt><dd>변환 작업 분리</dd></div></dl><div class="meta"><span>Node.js</span><span>FFmpeg</span><span>Queue</span><span>Resource Control</span></div></div><b>상세 보기 →</b></a>
-      <a class="incident-list-card" href="./mysql-auto-increment/#incident-deck"><span class="incident-badge amber">INCIDENT 02 · DATABASE</span><div><h2>MySQL 기본키 설정 누락으로 인한 INSERT 실패</h2><p>학생 데이터를 등록하는 과정에서 ID 기본값과 관련된 MySQL 오류가 발생했습니다.</p><dl class="incident-facts"><div><dt>영향</dt><dd>신규 데이터 저장 실패</dd></div><div><dt>원인</dt><dd>AUTO_INCREMENT 누락</dd></div><div><dt>조치</dt><dd>스키마·쿼리 수정</dd></div><div><dt>결과</dt><dd>정상 등록·초기화 반영</dd></div></dl><div class="meta"><span>MySQL</span><span>Schema</span><span>Node.js</span><span>CRUD</span></div></div><b>상세 보기 →</b></a>
-      <a class="incident-list-card" href="./ovh-ssh-key-recovery/#incident-deck"><span class="incident-badge blue">INCIDENT 03 · SERVER ACCESS</span><div><h2>OVH VPS SSH 개인키 인증 복구</h2><p>기존 로컬 개인키 인증이 거부돼 배포 서버에 접근할 수 없었던 문제를 복구했습니다.</p><dl class="incident-facts"><div><dt>영향</dt><dd>배포·운영 접근 중단</dd></div><div><dt>관찰</dt><dd>publickey 거부·타임아웃</dd></div><div><dt>조치</dt><dd>OVH 콘솔·키 재등록</dd></div><div><dt>결과</dt><dd>SSH·쓰기 권한 복구</dd></div></dl><div class="meta"><span>Linux</span><span>SSH</span><span>OVHcloud</span><span>Access Recovery</span></div></div><b>상세 보기 →</b></a>
-      <a class="incident-list-card" href="./kubernetes-ingressclass/#incident-deck"><span class="incident-badge blue">INCIDENT 04 · INFRASTRUCTURE</span><div><h2>Kubernetes 클러스터에 IngressClass가 존재하지 않은 문제</h2><p>Ingress 리소스를 적용하려 했지만 클러스터에서 사용할 수 있는 IngressClass가 확인되지 않았습니다.</p><dl class="incident-facts"><div><dt>영향</dt><dd>Ingress 외부 노출 불가</dd></div><div><dt>확인</dt><dd>No resources found</dd></div><div><dt>원인 범위</dt><dd>Controller 구성</dd></div><div><dt>상태</dt><dd>Investigating</dd></div></dl><div class="meta"><span>Kubernetes</span><span>RKE2</span><span>Ingress</span><span>Networking</span></div></div><b>분석 보기 →</b></a>
+  <section class="page-hero">
+    <div class="wrap"><h1>문제 해결 기록</h1></div>
+  </section>
+
+  <section class="page-section" aria-labelledby="resolved-title">
+    <div class="wrap">
+      <div class="subsection-head"><h2 id="resolved-title">해결 사례</h2></div>
+      <div class="incident-list incident-list-expanded">
+        <a class="incident-list-card" href="./ovh-ssh-key-recovery/">
+          <div><h3>OVH VPS SSH 키 인증 복구</h3><p>로컬 SSH 인증이 거부돼 OVH 웹 콘솔에서 공개키를 다시 등록하고 접속과 쓰기 권한을 확인했습니다.</p></div><b aria-hidden="true">→</b>
+        </a>
+        <a class="incident-list-card" href="./ffmpeg-concurrency/">
+          <div><h3>FFmpeg 동시 실행 제한</h3><p>여러 FFmpeg 프로세스가 CPU를 점유하자 변환 요청을 작업 큐로 분리하고 동시 실행 수를 제한했습니다.</p></div><b aria-hidden="true">→</b>
+        </a>
+        <a class="incident-list-card" href="./mysql-auto-increment/">
+          <div><h3>MySQL 기본키 설정 누락으로 인한 INSERT 실패</h3><p>실제 테이블 정의에서 AUTO_INCREMENT 누락을 확인하고 스키마와 쿼리를 수정했습니다.</p></div><b aria-hidden="true">→</b>
+        </a>
+      </div>
     </div>
-  </div></section>
+  </section>
+
+  <section class="page-section" aria-labelledby="investigating-title">
+    <div class="wrap">
+      <div class="subsection-head"><h2 id="investigating-title">조사 중</h2></div>
+      <div class="incident-list incident-list-expanded">
+        <a class="incident-list-card" href="./kubernetes-ingressclass/">
+          <div><h3>RKE2 클러스터에서 IngressClass를 찾지 못한 문제</h3><p>클러스터의 Ingress Controller 설치 여부와 외부 요청 경로를 조사 중입니다.</p></div><b aria-hidden="true">→</b>
+        </a>
+      </div>
+    </div>
+  </section>
 </main>
-<footer><div class="wrap footer-row"><span>© 2026 Park Kunryul.</span><span>Observe · Analyze · Resolve · Prevent</span></div></footer>
+<footer><div class="wrap footer-row"><span>© 2026 Park Kunryul</span><a href="../systems/">서비스 구성</a></div></footer>
 </body>
 </html>

@@ -1,25 +1,24 @@
-# Park Kunryul — Backend / DevOps / Server Engineer
+# Park Kunryul — Cloud and Infrastructure Portfolio
 
-This is the public engineering portfolio of Park Kunryul (박건률).
-The site documents deployed services, Linux server operations, CI/CD, infrastructure design, and incident troubleshooting.
+Public portfolio of Park Kunryul (박건률). The site is primarily in Korean.
 
-Primary language: Korean
-Canonical site: https://pt.niah.site/
-GitHub: https://github.com/niahdev
+- Portfolio and contact: https://pt.niah.site/
+- Resume: https://pt.niah.site/resume.html
+- GitHub: https://github.com/niahdev
 
-## Main sections
+## Projects
 
-- Portfolio overview: https://pt.niah.site/
-- Systems and public service status: https://pt.niah.site/systems/
-- Troubleshooting case browser: https://pt.niah.site/troubleshooting/
-- Incident archive: https://pt.niah.site/incidents/
-- Infrastructure lab: https://pt.niah.site/lab/
+- IdeaConnection: development Envoy Gateway migration to Argo CD, Istio access policy, and file service API: https://pt.niah.site/project-ideaconnection.html
+- ER-Dodge: OVHcloud VPS, K3s deployment, and Traefik HTTPS routing: https://pt.niah.site/project-er-dodge.html
 
 ## Incident records
 
+- All records: https://pt.niah.site/incidents/
+- OVHcloud VPS SSH key recovery: https://pt.niah.site/incidents/ovh-ssh-key-recovery/
 - FFmpeg concurrency and server resource control: https://pt.niah.site/incidents/ffmpeg-concurrency/
 - MySQL AUTO_INCREMENT schema mismatch: https://pt.niah.site/incidents/mysql-auto-increment/
-- OVHcloud VPS SSH key recovery: https://pt.niah.site/incidents/ovh-ssh-key-recovery/
-- RKE2 Kubernetes IngressClass investigation: https://pt.niah.site/incidents/kubernetes-ingressclass/
+- RKE2 Kubernetes IngressClass investigation (open): https://pt.niah.site/incidents/kubernetes-ingressclass/
 
-The Kubernetes record is explicitly marked Investigating. Other incident pages distinguish verified evidence from missing historical data and do not invent operational metrics.
+## Deployment
+
+- Service architecture and HTTP results from the most recent portfolio deployment: https://pt.niah.site/systems/

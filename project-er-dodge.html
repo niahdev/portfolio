@@ -3,33 +3,93 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="OVHcloud VPS의 K3s에 ER-Dodge를 배포하고 Traefik으로 공개 HTTPS 요청을 연결한 기록">
   <meta name="theme-color" content="#101115">
-  <meta name="description" content="ER-Dodge 프로젝트의 설계와 운영 기록">
-  <title>ER-Dodge 프로젝트 | 박건률</title>
+  <title>OVHcloud VPS에 K3s로 ER-Dodge 배포 | 박건률</title>
   <link rel="canonical" href="https://pt.niah.site/project-er-dodge.html">
-  <link rel="stylesheet" href="./style.css?v=20261130">
+  <link rel="stylesheet" href="./style.css?v=20261206">
 </head>
 <body>
 <a class="skip-link" href="#main-content">본문으로 건너뛰기</a>
-<header class="nav-shell"><div class="wrap nav"><a class="logo" href="./" aria-label="park.kunryul 포트폴리오 홈">park.kunryul</a><nav class="nav-links" aria-label="주요 메뉴"><a href="./systems/">Systems</a><a href="./incidents/">Incidents</a><a href="./lab/">Lab</a></nav><div class="nav-actions"><a class="btn" href="./#work">← Portfolio</a><a class="btn primary" href="https://niah.site/" target="_blank" rel="noreferrer">Live Service ↗</a></div></div></header>
-
+<header class="nav-shell">
+  <div class="wrap nav">
+    <a class="logo" href="./" aria-label="박건률 포트폴리오 홈">park.kunryul</a>
+    <nav class="nav-links" aria-label="주요 메뉴">
+      <a href="./#work">프로젝트</a>
+      <a href="./incidents/">문제 해결</a>
+      <a href="./#contact">연락처</a>
+    </nav>
+    <div class="nav-actions"><a class="btn" href="./resume.html">이력서</a></div>
+  </div>
+</header>
 <main id="main-content" tabindex="-1">
-  <section class="detail-hero"><div class="wrap"><div class="section-tag">Project 01 · Data Service</div><h1>게임 데이터를<br><span class="gradient">다음 행동으로 바꿉니다.</span></h1><p class="lead">ER-Dodge는 외부 게임 데이터를 수집·정규화하고 사용자 전적을 기준 통계와 비교해 다음 경기에서 실천할 행동을 제안하는 웹서비스입니다.</p><div class="detail-meta"><span>Node.js</span><span>External API</span><span>K3s</span><span>Traefik</span><span>OVHcloud</span></div></div></section>
-
-  <section class="detail-content"><div class="wrap detail-layout">
-    <div class="detail-main">
-      <article class="detail-section" id="overview"><small>01 · OVERVIEW</small><h2>통계를 나열하지 않고 판단에 필요한 정보만 남겼습니다.</h2><p>사용자 전적과 티어·캐릭터 기준 데이터를 같은 구조로 정리한 뒤 차이를 비교합니다. 결과는 단순 수치가 아니라 다음 경기에서 바꿀 수 있는 행동 중심의 문장으로 제공합니다.</p><ul class="detail-list"><li>외부 게임 API와 기준 데이터 수집·정규화</li><li>사용자 전적과 기준 통계를 비교하는 분석 로직</li><li>행동 제안 중심의 결과 구조와 예외 응답 처리</li></ul></article>
-
-      <article class="detail-section" id="architecture"><small>02 · ARCHITECTURE</small><h2>수집, 분석, 제공, 운영의 경계를 나눴습니다.</h2><p>외부 응답 형식이 바뀌어도 분석 로직 전체가 흔들리지 않도록 수집 단계에서 공통 모델로 변환합니다. 애플리케이션은 K3s Deployment로 실행하고 Traefik Ingress가 HTTPS 요청을 전달합니다.</p><div class="architecture-flow"><div><b>Collect</b><span>게임 API 응답 수집</span></div><div><b>Normalize</b><span>공통 분석 모델 변환</span></div><div><b>Serve</b><span>비교 결과와 행동 제안</span></div></div></article>
-
-      <article class="detail-section" id="reliability"><small>03 · PROBLEM SOLVING</small><h2>외부 API가 멈춰도 서비스 전체는 멈추지 않게 했습니다.</h2><p>기준 데이터 API의 일시적인 오류가 분석 화면 중단으로 이어졌습니다. 실시간 응답에 직접 의존하던 구조를 자동 갱신, 마지막 정상 캐시, 번들 기본 데이터의 3단계 폴백 구조로 변경했습니다.</p><ul class="detail-list"><li>정상 응답은 캐시에 저장하고 갱신 시각을 함께 관리</li><li>갱신 실패 시 마지막 정상 데이터로 분석 지속</li><li>캐시가 없는 초기 상태에서는 번들 데이터로 최소 기능 제공</li></ul></article>
-
-      <article class="detail-section" id="operation"><small>04 · OPERATION</small><h2>K3s에 배포해 공개 도메인으로 운영합니다.</h2><p>OVHcloud VPS의 K3s에 Node.js 컨테이너를 Deployment로 실행하고 Service와 Traefik Ingress로 외부 요청을 연결했습니다.</p></article>
+  <section class="detail-hero">
+    <div class="wrap">
+      <p class="section-tag">ER-Dodge · 개인 프로젝트</p>
+      <h1>OVHcloud VPS에 K3s로<br class="desktop-break"> ER-Dodge 배포</h1>
+      <p class="lead">ER-Dodge는 이터널 리턴 전적 분석 웹앱입니다. 개인 VPS에서 앱을 실행하고 공개 도메인의 HTTPS 요청을 연결했습니다.</p>
     </div>
-    <aside class="detail-aside"><b>ER-Dodge</b><a href="#overview">프로젝트 개요</a><a href="#architecture">서비스 구조</a><a href="#reliability">외부 API 장애 대응</a><a href="#operation">배포와 운영</a><a href="https://github.com/niahdev/er-dodge" target="_blank" rel="noreferrer">GitHub ↗</a><a href="https://niah.site/" target="_blank" rel="noreferrer">서비스 ↗</a></aside>
-  </div></section>
-  <div class="wrap detail-actions"><a class="btn" href="./#work">← 서비스 목록</a><a class="btn primary" href="https://github.com/niahdev/er-dodge" target="_blank" rel="noreferrer">코드 확인하기 ↗</a></div>
+  </section>
+
+  <div class="detail-content">
+    <div class="wrap detail-layout">
+      <div class="detail-main">
+        <section class="detail-section" id="package">
+          <h2>컨테이너 패키징</h2>
+          <p>Node.js 앱을 Dockerfile로 컨테이너 이미지에 패키징했습니다.</p>
+          <ul class="evidence-links">
+            <li><a href="https://github.com/niahdev/er-dodge/blob/main/Dockerfile">Dockerfile ↗</a></li>
+            <li><a href="https://github.com/niahdev/er-dodge">소스 코드 ↗</a></li>
+          </ul>
+        </section>
+
+        <section class="detail-section" id="cluster">
+          <h2>K3s에 배포</h2>
+          <p>OVHcloud VPS에서 K3s를 구성했습니다. 앱 컨테이너는 Kubernetes Deployment로 실행하고, Ingress가 앱 Pod로 요청을 전달할 수 있도록 Service를 연결했습니다.</p>
+        </section>
+
+        <section class="detail-section" id="routing">
+          <h2>공개 HTTPS 요청 연결</h2>
+          <p>Traefik Ingress가 <code>niah.site</code>의 HTTPS 요청을 받아 Kubernetes Service를 거쳐 ER-Dodge에 전달합니다.</p>
+          <figure class="config-evidence">
+            <figcaption><time datetime="2026-12-06">2026.12.06</time> · OVH에서 확인한 Ingress 설정 발췌</figcaption>
+            <pre class="code-block"><code>spec:
+  ingressClassName: traefik
+  rules:
+    - host: niah.site
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            # 백엔드 설정 생략
+  tls:
+    - hosts:
+        - niah.site</code></pre>
+          </figure>
+        </section>
+
+        <section class="detail-section" id="verification">
+          <h2>외부 HTTPS 응답 확인</h2>
+          <p><time datetime="2026-12-06T18:11+09:00">2026.12.06 18:11 KST</time>에 외부에서 <code>curl</code>로 루트 경로에 GET 요청을 보내 HTTP 200을 확인했습니다.</p>
+          <pre class="code-block"><code>GET https://niah.site/
+HTTP 200</code></pre>
+          <ul class="evidence-links"><li><a href="https://niah.site/">ER-Dodge 서비스 열기 ↗</a></li></ul>
+        </section>
+      </div>
+      <aside class="detail-aside" aria-label="이 페이지의 내용">
+        <b>목차</b>
+        <a href="#package">컨테이너 패키징</a>
+        <a href="#cluster">K3s 배포</a>
+        <a href="#routing">HTTPS 연결과 Ingress 설정</a>
+        <a href="#verification">외부 응답 기록</a>
+      </aside>
+    </div>
+  </div>
+  <nav class="wrap detail-actions" aria-label="프로젝트 이동">
+    <a class="btn" href="./project-ideaconnection.html">← IdeaConnection</a>
+    <a class="btn" href="./#work">대표 프로젝트 →</a>
+  </nav>
 </main>
-<footer><div class="wrap footer-row"><span>© 2026 Park Kunryul.</span><span>ER-Dodge · Data · API · Operations</span></div></footer>
+<footer><div class="wrap footer-row"><span>© 2026 Park Kunryul</span><a href="./">포트폴리오 홈</a></div></footer>
 </body>
 </html>
