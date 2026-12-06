@@ -4,10 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="IdeaConnection 개발 환경의 Envoy Gateway Argo CD 이관, Istio 접근 정책, SeaweedFS 파일 API 작업 기록">
-  <meta name="theme-color" content="#101115">
+  <meta name="theme-color" content="#f7f9fc">
   <title>IdeaConnection · 기존 Envoy Gateway를 유지한 Argo CD 이관 | 박건률</title>
   <link rel="canonical" href="https://pt.niah.site/project-ideaconnection.html">
-  <link rel="stylesheet" href="./style.css?v=20261206">
+  <link rel="stylesheet" href="./portfolio.css?v=20261206b">
 </head>
 <body>
 <a class="skip-link" href="#main-content">본문으로 건너뛰기</a>
@@ -25,8 +25,8 @@
 <main id="main-content" tabindex="-1">
   <section class="detail-hero">
     <div class="wrap">
-      <p class="section-tag">IdeaConnection · KT Cloud TECH UP 팀 프로젝트</p>
-      <h1>기존 Envoy Gateway를 유지한<br class="desktop-break"> Argo CD 이관</h1>
+<h1>기존 Envoy Gateway를 유지한<br class="desktop-break"> Argo CD 이관</h1>
+      <p class="project-context"><strong>IdeaConnection</strong><span>KT Cloud TECH UP 팀 프로젝트</span></p>
       <p class="lead">IdeaConnection은 KT Cloud TECH UP에서 진행한 협업 서비스입니다. 개발 환경의 Gateway 이관, Istio 접근 정책, 파일 서비스 백엔드를 맡았습니다.</p>
     </div>
   </section>
@@ -37,11 +37,53 @@
         <section class="detail-section" id="gateway">
           <h2>Gateway 이관 <span class="detail-role">본인 담당</span></h2>
           <p>개발 클러스터에 설치된 Envoy Gateway와 HTTPRoute를 Argo CD 관리로 옮겼습니다. 기존 트래픽 경로를 유지하면서 이후 변경을 Git에서 관리할 수 있게 했습니다.</p>
+          <figure class="flow-figure">
+            <figcaption>관리 흐름과 공개 라우팅 <span class="diagram-hint">· 가로로 스크롤</span></figcaption>
+            <div class="diagram-scroll" tabindex="0" role="region" aria-label="Gateway 관리 및 라우팅 도식">
+              <svg viewBox="0 0 760 236" role="img" aria-labelledby="idea-flow-title idea-flow-desc">
+                <title id="idea-flow-title">Argo CD 관리 흐름과 공개 요청 경로</title>
+                <desc id="idea-flow-desc">Git 설정은 Argo CD에서 서버 측 적용으로 Gateway에 반영합니다. 브라우저 요청은 기존 Envoy Gateway와 HTTPRoute를 거쳐 웹 서비스 또는 Keycloak으로 전달합니다.</desc>
+                <defs>
+                  <marker id="idea-flow-tip" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+                    <path d="M1 1L7 4L1 7" class="diagram-tip"/>
+                  </marker>
+                  <marker id="idea-flow-tip-secondary" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+                    <path d="M1 1L7 4L1 7" class="diagram-tip diagram-tip-secondary"/>
+                  </marker>
+                </defs>
+                <rect class="diagram-boundary" x="252" y="24" width="484" height="192" rx="4"/>
+                <rect class="diagram-mask" x="272" y="16" width="116" height="20"/>
+                <text class="diagram-note" x="280" y="31">개발 클러스터</text>
+                <path d="M136 76H280" class="diagram-edge diagram-edge-secondary" marker-end="url(#idea-flow-tip-secondary)"/>
+                <path d="M376 100V144" class="diagram-edge diagram-edge-secondary" marker-end="url(#idea-flow-tip-secondary)"/>
+                <path d="M136 170H280" class="diagram-edge" marker-end="url(#idea-flow-tip)"/>
+                <path d="M484 158H524Q532 158 532 150V130Q532 122 540 122H576" class="diagram-edge" marker-end="url(#idea-flow-tip)"/>
+                <path d="M484 182H576" class="diagram-edge" marker-end="url(#idea-flow-tip)"/>
+                <rect class="diagram-mask" x="384" y="113" width="108" height="20"/>
+                <text class="diagram-note" x="392" y="128">서버 측 적용</text>
+                <rect class="diagram-mask" x="168" y="147" width="80" height="20"/>
+                <text class="diagram-note" x="176" y="162">공개 요청</text>
+                <rect class="diagram-node" x="24" y="52" width="112" height="48" rx="4"/>
+                <rect class="diagram-node" x="280" y="52" width="192" height="48" rx="4"/>
+                <rect class="diagram-node" x="24" y="144" width="112" height="52" rx="4"/>
+                <rect class="diagram-node diagram-node-focus" x="280" y="144" width="204" height="52" rx="4"/>
+                <rect class="diagram-node" x="576" y="100" width="132" height="44" rx="4"/>
+                <rect class="diagram-node" x="576" y="160" width="132" height="44" rx="4"/>
+                <text x="80" y="82" text-anchor="middle">Git</text>
+                <text x="376" y="82" text-anchor="middle">Argo CD</text>
+                <text x="80" y="176" text-anchor="middle">브라우저</text>
+                <text x="382" y="166" text-anchor="middle">Envoy Gateway</text>
+                <text class="diagram-note" x="382" y="185" text-anchor="middle">HTTPRoute</text>
+                <text x="642" y="128" text-anchor="middle">웹 서비스</text>
+                <text x="642" y="188" text-anchor="middle">Keycloak</text>
+              </svg>
+            </div>
+          </figure>
           <p>첫 동기화 요청에 적용 옵션이 전달되지 않아 클라이언트 측 적용이 실행됐고, 대형 CRD 3개에서 annotation 크기 제한에 걸렸습니다. 서버 측 적용 옵션을 요청에 명시하고 다시 동기화했습니다.</p>
           <p>이관 전후 기존 리소스 62개의 UID와 설정을 비교해 재생성 없이 보존됐음을 확인했습니다. 웹 페이지와 Keycloak의 OIDC 공개 설정, 관리자 화면, 정적 리소스에서 HTTP 200을 확인했습니다. 검증 범위는 공개 라우팅과 리소스 응답까지였습니다.</p>
           <ul class="evidence-links">
-            <li><a href="https://github.com/ktcloud-cloudnative-2026/team03-HelloCloud/pull/86">이관 구성 PR #86 ↗</a></li>
-            <li><a href="https://github.com/ktcloud-cloudnative-2026/team03-HelloCloud/pull/87">동기화 수정 및 검증 PR #87 ↗</a></li>
+            <li><a href="https://github.com/ktcloud-cloudnative-2026/team03-HelloCloud/pull/86">이관 구성 PR #86</a></li>
+            <li><a href="https://github.com/ktcloud-cloudnative-2026/team03-HelloCloud/pull/87">동기화 수정 및 검증 PR #87</a></li>
           </ul>
         </section>
 
@@ -49,8 +91,8 @@
           <h2>Istio 접근 정책 <span class="detail-role">본인 담당</span></h2>
           <p>개발 환경에 Istio를 적용하고, 파일·채팅 서비스의 계정만 mTLS를 통해 사용자 서비스의 내부 멤버십 조회 API를 호출할 수 있도록 제한했습니다. Helm 렌더링과 정책의 서버 측 dry-run을 확인했습니다.</p>
           <ul class="evidence-links">
-            <li><a href="https://github.com/ktcloud-cloudnative-2026/team03-HelloCloud/pull/210">개발 환경 적용 PR #210 ↗</a></li>
-            <li><a href="https://github.com/ktcloud-cloudnative-2026/team03-HelloCloud/pull/217">접근 정책 PR #217 ↗</a></li>
+            <li><a href="https://github.com/ktcloud-cloudnative-2026/team03-HelloCloud/pull/210">개발 환경 적용 PR #210</a></li>
+            <li><a href="https://github.com/ktcloud-cloudnative-2026/team03-HelloCloud/pull/217">접근 정책 PR #217</a></li>
           </ul>
         </section>
 
@@ -58,8 +100,8 @@
           <h2>부하 비교와 운영 환경 결정 <span class="detail-role">팀 담당</span></h2>
           <p>팀원이 수행한 개발 환경 부하 비교에서 p95 응답 시간이 94ms에서 256ms로 늘었습니다. 비교 시 k6와 CPU를 공유한 워크로드가 달라 측정값에는 배치 조건의 영향도 포함됩니다. 팀은 측정 결과와 운영 워커의 CPU 여유를 검토해 운영 환경에는 Istio를 도입하지 않기로 결정했습니다.</p>
           <ul class="evidence-links">
-            <li><a href="https://github.com/ktcloud-cloudnative-2026/team03-HelloCloud/pull/215">팀 부하 테스트 PR #215 ↗</a></li>
-            <li><a href="https://github.com/ktcloud-cloudnative-2026/team03-HelloCloud/pull/256">운영 환경 결정 PR #256 ↗</a></li>
+            <li><a href="https://github.com/ktcloud-cloudnative-2026/team03-HelloCloud/pull/215">팀 부하 테스트 PR #215</a></li>
+            <li><a href="https://github.com/ktcloud-cloudnative-2026/team03-HelloCloud/pull/256">운영 환경 결정 PR #256</a></li>
           </ul>
         </section>
 
@@ -67,15 +109,15 @@
           <h2>파일 서비스 <span class="detail-role">본인 담당</span></h2>
           <p>SeaweedFS 기반 파일 API와 MySQL 메타데이터 처리를 구현했습니다. 실제 MySQL·SeaweedFS 통합 테스트에서 업로드, 다운로드 파일과 원본의 일치, 삭제를 확인했습니다. 미리보기 URL을 제공하는 백엔드를 맡았고, 화면에 미리보기를 표시하는 UI는 팀원이 구현했습니다.</p>
           <ul class="evidence-links">
-            <li><a href="https://github.com/ktcloud-cloudnative-2026/team03-HelloCloud/pull/119">파일 API PR #119 ↗</a></li>
-            <li><a href="https://github.com/ktcloud-cloudnative-2026/team03-HelloCloud/pull/125">팀원 미리보기 UI PR #125 ↗</a></li>
+            <li><a href="https://github.com/ktcloud-cloudnative-2026/team03-HelloCloud/pull/119">파일 API PR #119</a></li>
+            <li><a href="https://github.com/ktcloud-cloudnative-2026/team03-HelloCloud/pull/125">팀원 미리보기 UI PR #125</a></li>
           </ul>
         </section>
 
         <section class="detail-section" id="team-delivery">
           <h2>공통 CI와 운영 클러스터 배포 <span class="detail-role">팀 구성</span></h2>
           <ul class="evidence-links">
-            <li><a href="https://github.com/ktcloud-cloudnative-2026/team03-HelloCloud">팀 저장소 ↗</a></li>
+            <li><a href="https://github.com/ktcloud-cloudnative-2026/team03-HelloCloud">팀 저장소</a></li>
           </ul>
         </section>
       </div>
@@ -90,8 +132,8 @@
     </div>
   </div>
   <nav class="wrap detail-actions" aria-label="프로젝트 이동">
-    <a class="btn" href="./#work">← 대표 프로젝트</a>
-    <a class="btn" href="./project-er-dodge.html">다음 프로젝트 · ER-Dodge →</a>
+    <a class="btn" href="./#work">대표 프로젝트</a>
+    <a class="btn" href="./project-er-dodge.html">다음 프로젝트, ER-Dodge</a>
   </nav>
 </main>
 <footer><div class="wrap footer-row"><span>© 2026 Park Kunryul</span><a href="./">포트폴리오 홈</a></div></footer>

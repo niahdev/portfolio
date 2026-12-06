@@ -4,10 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="OVHcloud VPS의 K3s에 ER-Dodge를 배포하고 Traefik으로 공개 HTTPS 요청을 연결한 기록">
-  <meta name="theme-color" content="#101115">
+  <meta name="theme-color" content="#f7f9fc">
   <title>OVHcloud VPS에 K3s로 ER-Dodge 배포 | 박건률</title>
   <link rel="canonical" href="https://pt.niah.site/project-er-dodge.html">
-  <link rel="stylesheet" href="./style.css?v=20261206">
+  <link rel="stylesheet" href="./portfolio.css?v=20261206b">
 </head>
 <body>
 <a class="skip-link" href="#main-content">본문으로 건너뛰기</a>
@@ -25,8 +25,8 @@
 <main id="main-content" tabindex="-1">
   <section class="detail-hero">
     <div class="wrap">
-      <p class="section-tag">ER-Dodge · 개인 프로젝트</p>
-      <h1>OVHcloud VPS에 K3s로<br class="desktop-break"> ER-Dodge 배포</h1>
+<h1>OVHcloud VPS에 K3s로<br class="desktop-break"> ER-Dodge 배포</h1>
+      <p class="project-context"><strong>ER-Dodge</strong><span>개인 프로젝트</span></p>
       <p class="lead">ER-Dodge는 이터널 리턴 전적 분석 웹앱입니다. 개인 VPS에서 앱을 실행하고 공개 도메인의 HTTPS 요청을 연결했습니다.</p>
     </div>
   </section>
@@ -38,8 +38,8 @@
           <h2>컨테이너 패키징</h2>
           <p>Node.js 앱을 Dockerfile로 컨테이너 이미지에 패키징했습니다.</p>
           <ul class="evidence-links">
-            <li><a href="https://github.com/niahdev/er-dodge/blob/main/Dockerfile">Dockerfile ↗</a></li>
-            <li><a href="https://github.com/niahdev/er-dodge">소스 코드 ↗</a></li>
+            <li><a href="https://github.com/niahdev/er-dodge/blob/main/Dockerfile">Dockerfile</a></li>
+            <li><a href="https://github.com/niahdev/er-dodge">소스 코드</a></li>
           </ul>
         </section>
 
@@ -51,6 +51,39 @@
         <section class="detail-section" id="routing">
           <h2>공개 HTTPS 요청 연결</h2>
           <p>Traefik Ingress가 <code>niah.site</code>의 HTTPS 요청을 받아 Kubernetes Service를 거쳐 ER-Dodge에 전달합니다.</p>
+          <figure class="flow-figure">
+            <figcaption>niah.site 공개 요청 경로 <span class="diagram-hint">· 가로로 스크롤</span></figcaption>
+            <div class="diagram-scroll" tabindex="0" role="region" aria-label="ER-Dodge HTTPS 요청 경로 도식">
+              <svg viewBox="0 0 760 180" role="img" aria-labelledby="er-flow-title er-flow-desc">
+                <title id="er-flow-title">ER-Dodge 공개 HTTPS 경로</title>
+                <desc id="er-flow-desc">브라우저가 niah.site에 보낸 HTTPS 요청은 OVHcloud VPS의 K3s에서 Traefik Ingress와 Kubernetes Service를 거쳐 ER-Dodge Pod로 전달됩니다.</desc>
+                <defs>
+                  <marker id="er-flow-tip" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+                    <path d="M1 1L7 4L1 7" class="diagram-tip"/>
+                  </marker>
+                </defs>
+                <rect class="diagram-boundary" x="212" y="32" width="528" height="120" rx="4"/>
+                <rect class="diagram-mask" x="232" y="22" width="224" height="20"/>
+                <text class="diagram-note" x="240" y="37">OVHcloud VPS / K3s</text>
+                <path d="M132 97H232" class="diagram-edge" marker-end="url(#er-flow-tip)"/>
+                <path d="M372 97H416" class="diagram-edge" marker-end="url(#er-flow-tip)"/>
+                <path d="M552 97H592" class="diagram-edge" marker-end="url(#er-flow-tip)"/>
+                <rect class="diagram-mask" x="140" y="74" width="68" height="20"/>
+                <text class="diagram-note" x="148" y="90">HTTPS</text>
+                <rect class="diagram-node" x="24" y="68" width="108" height="56" rx="4"/>
+                <rect class="diagram-node diagram-node-focus" x="232" y="68" width="140" height="56" rx="4"/>
+                <rect class="diagram-node" x="416" y="68" width="136" height="56" rx="4"/>
+                <rect class="diagram-node" x="592" y="68" width="128" height="56" rx="4"/>
+                <text x="78" y="103" text-anchor="middle">브라우저</text>
+                <text x="302" y="93" text-anchor="middle">Traefik</text>
+                <text class="diagram-note" x="302" y="112" text-anchor="middle">Ingress</text>
+                <text x="484" y="93" text-anchor="middle">Kubernetes</text>
+                <text class="diagram-note" x="484" y="112" text-anchor="middle">Service</text>
+                <text x="656" y="93" text-anchor="middle">ER-Dodge</text>
+                <text class="diagram-note" x="656" y="112" text-anchor="middle">Pod</text>
+              </svg>
+            </div>
+          </figure>
           <figure class="config-evidence">
             <figcaption><time datetime="2026-12-06">2026.12.06</time> · OVH에서 확인한 Ingress 설정 발췌</figcaption>
             <pre class="code-block"><code>spec:
@@ -73,7 +106,7 @@
           <p><time datetime="2026-12-06T18:11+09:00">2026.12.06 18:11 KST</time>에 외부에서 <code>curl</code>로 루트 경로에 GET 요청을 보내 HTTP 200을 확인했습니다.</p>
           <pre class="code-block"><code>GET https://niah.site/
 HTTP 200</code></pre>
-          <ul class="evidence-links"><li><a href="https://niah.site/">ER-Dodge 서비스 열기 ↗</a></li></ul>
+          <ul class="evidence-links"><li><a href="https://niah.site/">ER-Dodge 서비스 열기</a></li></ul>
         </section>
       </div>
       <aside class="detail-aside" aria-label="이 페이지의 내용">
@@ -86,8 +119,8 @@ HTTP 200</code></pre>
     </div>
   </div>
   <nav class="wrap detail-actions" aria-label="프로젝트 이동">
-    <a class="btn" href="./project-ideaconnection.html">← IdeaConnection</a>
-    <a class="btn" href="./#work">대표 프로젝트 →</a>
+    <a class="btn" href="./project-ideaconnection.html">IdeaConnection</a>
+    <a class="btn" href="./#work">대표 프로젝트</a>
   </nav>
 </main>
 <footer><div class="wrap footer-row"><span>© 2026 Park Kunryul</span><a href="./">포트폴리오 홈</a></div></footer>

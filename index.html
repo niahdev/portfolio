@@ -4,11 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="박건률의 클라우드·인프라 포트폴리오. IdeaConnection의 Gateway 이관과 ER-Dodge의 K3s 배포 기록입니다.">
-  <meta name="theme-color" content="#101115">
+  <meta name="theme-color" content="#f7f9fc">
   <title>박건률 | 클라우드·인프라 포트폴리오</title>
   <link rel="canonical" href="https://pt.niah.site/">
-  <link rel="stylesheet" href="./style.css?v=20261206">
-  <link rel="stylesheet" href="./home.css?v=20261206">
+  <link rel="stylesheet" href="./portfolio.css?v=20261206b">
 </head>
 <body class="portfolio-home">
 <a class="skip-link" href="#top">본문으로 건너뛰기</a>
@@ -26,30 +25,61 @@
 
 <main id="top" tabindex="-1">
   <section class="wrap home-hero" aria-labelledby="home-title">
-    <h1 id="home-title">박건률 <span>클라우드·인프라 포트폴리오</span></h1>
-    <p>KT Cloud TECH UP 팀 프로젝트에서 개발 클러스터의 Gateway 이관과 서비스 간 접근 제어를 맡았습니다. 개인 프로젝트로는 OVHcloud VPS에 K3s를 구성해 웹서비스를 배포했습니다.</p>
+    <div class="hero-copy">
+      <h1 id="home-title">박건률</h1>
+      <p class="home-discipline">클라우드·인프라 포트폴리오</p>
+      <p class="home-intro">KT Cloud TECH UP 팀 프로젝트에서 개발 클러스터의 Gateway 이관과 서비스 간 접근 제어를 맡았습니다. 개인 프로젝트로는 OVHcloud VPS에 K3s를 구성해 웹서비스를 배포했습니다.</p>
+      <a class="btn primary" href="#work">대표 프로젝트 보기</a>
+    </div>
+
+    <figure class="hero-figure">
+      <figcaption><span>IdeaConnection</span><strong>Gateway 이관</strong></figcaption>
+      <svg class="hero-diagram" viewBox="0 0 520 235" role="img" aria-labelledby="home-migration-title home-migration-desc">
+        <title id="home-migration-title">Gateway 관리 이관 개요</title>
+        <desc id="home-migration-desc">Git 설정을 Argo CD로 동기화해 기존 Envoy Gateway와 HTTPRoute를 관리합니다.</desc>
+        <defs>
+          <marker id="home-migration-tip" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+            <path d="M1 1L7 4L1 7" class="diagram-tip"/>
+          </marker>
+        </defs>
+        <rect class="diagram-boundary" x="152" y="28" width="336" height="180" rx="4"/>
+        <rect class="diagram-mask" x="168" y="18" width="128" height="21"/>
+        <text class="diagram-note" x="180" y="34">개발 클러스터</text>
+        <path d="M128 89H184" class="diagram-edge" marker-end="url(#home-migration-tip)"/>
+        <path d="M244 116V132Q244 140 252 140H338Q346 140 346 148V156" class="diagram-edge" marker-end="url(#home-migration-tip)"/>
+        <rect class="diagram-node" x="32" y="64" width="96" height="52" rx="4"/>
+        <rect class="diagram-node" x="184" y="64" width="120" height="52" rx="4"/>
+        <rect class="diagram-node diagram-node-focus" x="224" y="156" width="244" height="44" rx="4"/>
+        <text x="80" y="96" text-anchor="middle">Git</text>
+        <text x="244" y="96" text-anchor="middle">Argo CD</text>
+        <text x="346" y="175" text-anchor="middle">Envoy Gateway</text>
+        <text class="diagram-note" x="346" y="193" text-anchor="middle">HTTPRoute</text>
+      </svg>
+      <div class="hero-proof">
+        <p class="proof-figure"><strong>62</strong><span>개 리소스<br>UID·설정 보존 확인</span></p>
+        <a class="ink-link" href="https://github.com/ktcloud-cloudnative-2026/team03-HelloCloud/pull/87">검증 PR #87</a>
+      </div>
+    </figure>
   </section>
 
   <section class="wrap home-section" id="work" aria-labelledby="work-title">
     <h2 id="work-title">대표 프로젝트</h2>
     <div class="work-grid">
       <article class="work-card work-idea" id="ideaconnection">
-        <p class="work-context">KT Cloud TECH UP 팀 프로젝트</p>
-        <h3><a href="./project-ideaconnection.html">IdeaConnection</a></h3>
-        <p class="work-summary">개발 환경의 Envoy Gateway를 기존 리소스 재생성 없이 Argo CD 관리로 이관했습니다. 첫 동기화에서 CRD 크기 제한으로 실패한 뒤 서버 측 적용으로 전환하고, 기존 리소스와 웹과 인증 경로의 응답을 확인했습니다.</p>
+        <div class="work-identity"><h3><a href="./project-ideaconnection.html">IdeaConnection</a></h3><p class="work-context">KT Cloud TECH UP 팀 프로젝트</p></div>
+        <p class="work-summary">개발 환경의 Envoy Gateway를 기존 리소스 재생성 없이 Argo CD 관리로 이관했습니다. 첫 동기화에서 CRD 크기 제한으로 실패한 뒤 서버 측 적용으로 전환하고, 기존 리소스 보존과 웹·인증 경로의 응답을 확인했습니다.</p>
         <div class="work-footer">
-          <a href="./project-ideaconnection.html" aria-label="IdeaConnection 프로젝트 상세">프로젝트 상세 <span aria-hidden="true">→</span></a>
-          <a href="https://github.com/ktcloud-cloudnative-2026/team03-HelloCloud/pull/86">Gateway 이관 PR <span aria-hidden="true">↗</span></a>
+          <a href="./project-ideaconnection.html" aria-label="IdeaConnection 프로젝트 상세">프로젝트 상세</a>
+          <a href="https://github.com/ktcloud-cloudnative-2026/team03-HelloCloud/pull/86">Gateway 이관 PR</a>
         </div>
       </article>
 
       <article class="work-card" id="er-dodge">
-        <p class="work-context">개인 프로젝트</p>
-        <h3><a href="./project-er-dodge.html">ER-Dodge</a></h3>
+        <div class="work-identity"><h3><a href="./project-er-dodge.html">ER-Dodge</a></h3><p class="work-context">개인 프로젝트</p></div>
         <p class="work-summary">게임 전적 분석 앱을 컨테이너로 패키징해 OVHcloud VPS의 K3s에 배포했습니다. Kubernetes Service와 Traefik Ingress를 연결해 공개 도메인의 HTTPS 요청을 앱으로 전달했습니다.</p>
         <div class="work-footer">
-          <a href="./project-er-dodge.html" aria-label="ER-Dodge 배포 기록">배포 기록 <span aria-hidden="true">→</span></a>
-          <a href="https://github.com/niahdev/er-dodge">소스 코드 <span aria-hidden="true">↗</span></a>
+          <a href="./project-er-dodge.html" aria-label="ER-Dodge 배포 기록">배포 기록</a>
+          <a href="https://github.com/niahdev/er-dodge">소스 코드</a>
         </div>
       </article>
     </div>
@@ -59,7 +89,7 @@
     <div class="wrap home-section home-split">
       <div>
         <h2 id="incidents-title">문제 해결 기록</h2>
-        <a class="section-link" href="./incidents/">전체 기록 <span aria-hidden="true">→</span></a>
+        <a class="section-link" href="./incidents/">전체 기록</a>
       </div>
       <ul class="index-list">
         <li><a href="./incidents/ovh-ssh-key-recovery/"><div><h3>OVH VPS SSH 키 인증 복구</h3><p>웹 콘솔에서 공개키를 다시 등록해 로컬 SSH 접속을 복구했습니다.</p></div><span aria-hidden="true">→</span></a></li>
@@ -72,7 +102,7 @@
     <div class="contact-panel">
       <div><h2 id="contact-title">연락처</h2><p id="contact-email" aria-live="polite"></p></div>
       <div class="contact-links">
-        <a class="btn" href="https://github.com/niahdev">GitHub <span aria-hidden="true">↗</span></a>
+        <a class="btn" href="https://github.com/niahdev">GitHub</a>
         <a class="btn" href="./resume.html">이력서</a>
         <button class="btn primary email-reveal" type="button" hidden>이메일 보기</button>
       </div>
@@ -81,7 +111,7 @@
 </main>
 
 <footer class="site-footer">
-  <div class="wrap footer-row"><span>© 2026 Park Kunryul</span><a href="./systems/">서비스 구성</a><a href="#top">맨 위로 ↑</a></div>
+  <div class="wrap footer-row"><span>© 2026 Park Kunryul</span><a href="./systems/">서비스 구성</a><a href="#top">맨 위로</a></div>
 </footer>
 <script src="./contact.js?v=20261130" defer></script>
 </body>
