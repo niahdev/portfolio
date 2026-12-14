@@ -505,3 +505,43 @@ body.record-page {
   .record-page .article-nav { position: static; }
   .record-page .nav-actions .btn { padding-inline: 8px; font-size: 12px; }
 }
+
+/* HelloCloud presentation figures */
+.team-panel, .latency {
+  margin: 20px 0;
+  padding: clamp(16px, 3vw, 30px);
+  border-radius: 12px;
+  font-size: 15px;
+  line-height: 1.6;
+}
+.team-panel {
+  display: grid;
+  grid-column: 1 / -1;
+  gap: 18px;
+  color: #fff;
+  background: linear-gradient(115deg, #102449, #163e80);
+}
+a.team-panel { margin: 0; text-decoration: none; }
+a.team-panel:hover { box-shadow: 0 0 0 3px #77adff; }
+.team-panel small, .team-panel > span:last-child { color: #c8e3ff; font-size: 14px; }
+.team-panel > span:first-child small { display: inline-block; margin-left: 8px; }
+.team-stats, .route-map { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+.team-stats div { border-top: 1px solid #6383b0; padding-top: 10px; word-break: keep-all; }
+.team-stats strong { display: block; font-size: clamp(26px, 3vw, 40px); color: #90e6fa; }
+.request-path { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.request-path b + b::before { content: "→"; color: #90e6fa; margin-right: 10px; }
+.route-map span { padding: 12px; background: #ffffff12; color: #c8e3ff; border-radius: 6px; }
+.route-map b { display: block; color: white; }
+.latency { background: var(--surface); }
+.latency div { display: grid; grid-template-columns: 54px 1fr 70px; gap: 10px; align-items: center; margin: 14px 0; }
+.latency i { height: 16px; background: #54819b; border-radius: 3px; }
+.latency div + div i { background: var(--accent); }
+.latency small { color: var(--muted); }
+@media (max-width: 620px) {
+  .team-stats { grid-template-columns: 1fr; }
+  .team-stats div { display: flex; align-items: center; gap: 12px; }
+  .team-stats strong { min-width: 94px; }
+  .route-map { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+  .request-path { flex-direction: column; align-items: flex-start; }
+  .request-path b + b::before { content: "↓"; }
+}

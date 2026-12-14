@@ -7,7 +7,7 @@
   <meta name="theme-color" content="#f7f9fc">
   <title>IdeaConnection · 기존 Envoy Gateway를 유지한 Argo CD 이관 | 박건률</title>
   <link rel="canonical" href="https://pt.niah.site/project-ideaconnection.html">
-  <link rel="stylesheet" href="./portfolio.css?v=20261206d">
+  <link rel="stylesheet" href="./portfolio.css?v=20261214idea">
 </head>
 <body>
 <a class="skip-link" href="#main-content">본문으로 건너뛰기</a>
@@ -25,14 +25,29 @@
   <section class="detail-hero">
     <div class="wrap">
 <h1>기존 Envoy Gateway를 유지한<br class="desktop-break"> Argo CD 이관</h1>
-      <p class="project-context"><strong>IdeaConnection</strong><span>KT Cloud TECH UP 팀 프로젝트</span></p>
-      <p class="lead">IdeaConnection은 KT Cloud TECH UP에서 진행한 협업 서비스입니다. 개발 환경의 Gateway 이관, Istio 접근 정책, 파일 서비스 백엔드와 협업 서비스의 dev 배포를 맡았습니다.</p>
+      <p class="project-context"><strong>IdeaConnection</strong><span>KT Cloud TECH UP · HelloCloud 5인 팀</span></p>
+      <p class="lead">IdeaConnection은 조직에 합류한 팀원이 채팅과 파일을 공유하는 Kubernetes 기반 협업 플랫폼입니다. 개발 환경의 Gateway 이관, Istio 접근 정책, 파일 서비스 백엔드와 협업 서비스의 dev 배포를 맡았습니다.</p>
     </div>
   </section>
 
   <div class="detail-content">
     <div class="wrap detail-layout">
       <div class="detail-main">
+        <section class="detail-section" id="architecture">
+          <h2>하나의 도메인에서 서비스까지 <span class="detail-role">팀 운영 구성</span></h2>
+          <p>노드에 공인 IP를 할당하지 않고 Cloudflare 터널로 요청을 받았습니다. Envoy Gateway는 HTTPRoute에 따라 요청 경로별로 서비스를 선택합니다.</p>
+          <figure class="team-panel">
+            <figcaption>운영 환경 · HTTPS / WSS</figcaption>
+            <div class="request-path"><b>브라우저</b><b>Cloudflare Tunnel</b><b>MetalLB</b><b>Envoy Gateway</b></div>
+            <div class="route-map">
+              <span>/ <b>Web</b></span><span>/realms <b>Keycloak</b></span>
+              <span>/api/users <b>User</b></span><span>/api/chat <b>Chat</b></span>
+              <span>/api/files <b>File</b></span><span>/internal <b>외부 접근 차단</b></span>
+            </div>
+            <small>HelloCloud 기본 프로젝트 발표 27쪽 · 주요 경로 발췌</small>
+          </figure>
+        </section>
+
         <section class="detail-section" id="gateway">
           <h2>Gateway 이관 <span class="detail-role">본인 담당</span></h2>
           <p>개발 클러스터에 설치된 Envoy Gateway와 HTTPRoute를 Argo CD 관리로 옮겼습니다. 기존 트래픽 경로를 유지하면서 이후 변경을 Git에서 관리할 수 있게 했습니다.</p>
@@ -97,7 +112,13 @@
 
         <section class="detail-section" id="load-test">
           <h2>부하 비교와 운영 환경 결정 <span class="detail-role">팀 담당</span></h2>
-          <p>팀원이 수행한 개발 환경 부하 비교에서 p95 응답 시간이 94ms에서 256ms로 늘었습니다. 비교 시 k6와 CPU를 공유한 워크로드가 달라 측정값에는 배치 조건의 영향도 포함됩니다. 팀은 측정 결과와 운영 워커의 CPU 여유를 검토해 운영 환경에는 Istio를 도입하지 않기로 결정했습니다.</p>
+          <figure class="latency">
+            <figcaption>개발 환경 · p95 응답 시간 (2026.11.24)</figcaption>
+            <div>적용 전 <i style="width:36.72%"></i><b>94 ms</b></div>
+            <div>적용 후 <i style="width:100%"></i><b>256 ms</b></div>
+            <small>같은 부하에서 초당 처리량은 2,100건에서 1,970건으로 감소했습니다. · 발표 62쪽</small>
+          </figure>
+          <p>팀원이 부하를 측정한 두 환경에서 k6와 CPU를 공유한 워크로드가 달라 측정값에는 배치 조건의 영향도 포함됩니다. 팀은 측정 결과와 운영 워커의 CPU 여유를 검토해 운영 환경에는 Istio를 도입하지 않기로 결정했습니다.</p>
           <ul class="evidence-links">
             <li><a href="https://github.com/ktcloud-cloudnative-2026/team03-HelloCloud/pull/215">팀 부하 테스트 PR #215</a></li>
             <li><a href="https://github.com/ktcloud-cloudnative-2026/team03-HelloCloud/pull/256">운영 환경 결정 PR #256</a></li>
@@ -106,11 +127,32 @@
 
         <section class="detail-section" id="file-service">
           <h2>파일 서비스 <span class="detail-role">본인 담당</span></h2>
+          <figure class="team-panel">
+            <figcaption>파일 전송 경로 · 발표 53쪽</figcaption>
+            <div class="request-path"><b>조직 소속 확인</b><b>5분 서명 URL 발급</b><b>브라우저 ↔ SeaweedFS</b></div>
+            <small>파일 API가 접근 권한을 확인하면 브라우저가 저장소와 직접 파일을 주고받습니다.</small>
+          </figure>
           <p>SeaweedFS 기반 파일 API와 MySQL 메타데이터 처리를 구현했습니다. 실제 MySQL·SeaweedFS 통합 테스트에서 업로드, 다운로드 파일과 원본의 일치, 삭제를 확인했습니다. dev에서 Keycloak 로그인과 조직 권한을 확인하고 브라우저에서 파일을 업로드하고 내려받았습니다. 미리보기 URL을 제공하는 백엔드를 맡았고, 화면에 미리보기를 표시하는 UI는 팀원이 구현했습니다.</p>
           <ul class="evidence-links">
             <li><a href="https://github.com/ktcloud-cloudnative-2026/team03-HelloCloud/pull/119">파일 API PR #119</a></li>
             <li><a href="https://github.com/ktcloud-cloudnative-2026/team03-HelloCloud/pull/125">팀원 미리보기 UI PR #125</a></li>
           </ul>
+        </section>
+
+        <section class="detail-section" id="results">
+          <h2>기본 프로젝트 검증 결과 <span class="detail-role">팀 성과</span></h2>
+          <p>팀이 정한 성공 기준 8개 중 7개를 통과했습니다. 운영 환경에서 서비스별로 파드 하나를 삭제한 뒤 남은 파드로 기능이 동작했지만, 중단 시간은 측정하지 않아 부분 통과로 기록했습니다.</p>
+          <figure class="team-panel">
+            <figcaption>개발 환경 · 2026.11.25–27</figcaption>
+            <div class="team-stats">
+            <div><strong>43 ms</strong>탈퇴 후 첫 403까지 최대</div>
+            <div><strong>18 / 18</strong>조직 간 접근 차단</div>
+            <div><strong>3 ms</strong>파드 간 채팅 전달 p95</div>
+          </div>
+            <small>HelloCloud 기본 프로젝트 발표 67쪽</small>
+          </figure>
+          <p>탈퇴 후 사용자·파일·채팅 API가 처음 접근을 거부하기까지 최대 43ms가 걸렸습니다. 서로 다른 조직 간 요청은 양방향 18건 모두 HTTP 403으로 차단됐습니다.</p>
+          <p>서로 다른 파드에 연결된 사용자끼리 보낸 메시지 100건은 모두 1초 안에 도착했습니다. 최대 전달 시간은 6ms였고 누락과 중복은 없었습니다.</p>
         </section>
 
         <section class="detail-section" id="dev-delivery">
@@ -142,10 +184,12 @@
       </div>
       <aside class="detail-aside" aria-label="이 페이지의 내용">
         <b>목차</b>
+        <a href="#architecture">운영 요청 경로</a>
         <a href="#gateway">Gateway 이관</a>
         <a href="#istio">Istio 접근 정책</a>
         <a href="#load-test">팀 부하 비교와 운영 결정</a>
         <a href="#file-service">파일 서비스</a>
+        <a href="#results">팀 검증 결과</a>
         <a href="#dev-delivery">협업 서비스 dev 배포</a>
         <a href="#pod-recovery">문서 Pod 기동 복구</a>
         <a href="#team-delivery">팀 CI와 운영 배포</a>

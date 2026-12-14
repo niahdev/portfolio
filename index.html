@@ -7,7 +7,7 @@
   <meta name="theme-color" content="#f7f9fc">
   <title>박건률 | 클라우드·인프라 포트폴리오</title>
   <link rel="canonical" href="https://pt.niah.site/">
-  <link rel="stylesheet" href="./portfolio.css?v=20261206d">
+  <link rel="stylesheet" href="./portfolio.css?v=20261214idea">
 </head>
 <body class="portfolio-home">
 <a class="skip-link" href="#top">본문으로 건너뛰기</a>
@@ -66,12 +66,21 @@
     <h2 id="work-title">대표 프로젝트</h2>
     <div class="work-grid">
       <article class="work-card work-idea" id="ideaconnection">
-        <div class="work-identity"><h3><a href="./project-ideaconnection.html">IdeaConnection</a></h3><p class="work-context">KT Cloud TECH UP 팀 프로젝트</p></div>
+        <div class="work-identity"><h3><a href="./project-ideaconnection.html">IdeaConnection</a></h3><p class="work-context">KT Cloud TECH UP · 5인 팀<br>조직별 채팅과 파일 공유를 지원하는 협업 플랫폼</p></div>
         <p class="work-summary">개발 환경의 Envoy Gateway를 기존 리소스 재생성 없이 Argo CD 관리로 이관했습니다. 첫 동기화에서 CRD의 annotation 크기 제한에 걸려 서버 측 적용으로 전환했습니다. 이관 전후 리소스 62개의 UID와 설정이 같은지 확인했습니다.</p>
         <div class="work-footer">
           <a href="./project-ideaconnection.html" aria-label="IdeaConnection 프로젝트 상세">프로젝트 상세</a>
           <a href="https://github.com/ktcloud-cloudnative-2026/team03-HelloCloud/pull/87">이관 검증 PR #87</a>
         </div>
+        <a class="team-panel" href="./project-ideaconnection.html#results">
+          <span>IdeaConnection · 팀 검증 결과 <small>개발 환경 · 2026.11</small></span>
+          <div class="team-stats">
+            <div><strong>43 ms</strong>탈퇴 후 첫 403까지 최대</div>
+            <div><strong>18 / 18</strong>조직 간 접근 차단</div>
+            <div><strong>3 ms</strong>파드 간 채팅 전달 p95</div>
+          </div>
+          <span>검증 조건과 한계 보기 →</span>
+        </a>
       </article>
 
       <article class="work-card" id="er-dodge">
