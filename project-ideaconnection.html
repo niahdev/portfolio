@@ -26,7 +26,7 @@
     <div class="wrap">
 <h1>기존 Envoy Gateway를 유지한<br class="desktop-break"> Argo CD 이관</h1>
       <p class="project-context"><strong>IdeaConnection</strong><span>KT Cloud TECH UP 팀 프로젝트</span></p>
-      <p class="lead">IdeaConnection은 KT Cloud TECH UP에서 진행한 협업 서비스입니다. 개발 환경의 Gateway 이관, Istio 접근 정책, 파일 서비스 백엔드를 맡았습니다.</p>
+      <p class="lead">IdeaConnection은 KT Cloud TECH UP에서 진행한 협업 서비스입니다. 개발 환경의 Gateway 이관, Istio 접근 정책, 파일 서비스 백엔드와 협업 서비스의 dev 배포를 맡았습니다.</p>
     </div>
   </section>
 
@@ -88,7 +88,7 @@
 
         <section class="detail-section" id="istio">
           <h2>Istio 접근 정책 <span class="detail-role">본인 담당</span></h2>
-          <p>개발 환경에 Istio를 적용하고, 파일·채팅 서비스의 계정만 mTLS를 통해 사용자 서비스의 내부 멤버십 조회 API를 호출할 수 있도록 제한했습니다. Helm 렌더링과 정책의 서버 측 dry-run을 확인했습니다.</p>
+          <p>개발 환경에 Istio 제어 영역을 설치하고 사용자 서비스부터 사이드카를 적용했습니다. 파일·채팅 서비스의 계정만 mTLS를 통해 사용자 서비스의 내부 멤버십 조회 API를 호출할 수 있도록 정책을 작성했습니다. Helm 렌더링과 정책의 서버 측 dry-run을 확인했습니다.</p>
           <ul class="evidence-links">
             <li><a href="https://github.com/ktcloud-cloudnative-2026/team03-HelloCloud/pull/210">개발 환경 적용 PR #210</a></li>
             <li><a href="https://github.com/ktcloud-cloudnative-2026/team03-HelloCloud/pull/217">접근 정책 PR #217</a></li>
@@ -106,10 +106,30 @@
 
         <section class="detail-section" id="file-service">
           <h2>파일 서비스 <span class="detail-role">본인 담당</span></h2>
-          <p>SeaweedFS 기반 파일 API와 MySQL 메타데이터 처리를 구현했습니다. 실제 MySQL·SeaweedFS 통합 테스트에서 업로드, 다운로드 파일과 원본의 일치, 삭제를 확인했습니다. 미리보기 URL을 제공하는 백엔드를 맡았고, 화면에 미리보기를 표시하는 UI는 팀원이 구현했습니다.</p>
+          <p>SeaweedFS 기반 파일 API와 MySQL 메타데이터 처리를 구현했습니다. 실제 MySQL·SeaweedFS 통합 테스트에서 업로드, 다운로드 파일과 원본의 일치, 삭제를 확인했습니다. dev에서 Keycloak 로그인과 조직 권한을 확인하고 브라우저에서 파일을 업로드하고 내려받았습니다. 미리보기 URL을 제공하는 백엔드를 맡았고, 화면에 미리보기를 표시하는 UI는 팀원이 구현했습니다.</p>
           <ul class="evidence-links">
             <li><a href="https://github.com/ktcloud-cloudnative-2026/team03-HelloCloud/pull/119">파일 API PR #119</a></li>
             <li><a href="https://github.com/ktcloud-cloudnative-2026/team03-HelloCloud/pull/125">팀원 미리보기 UI PR #125</a></li>
+          </ul>
+        </section>
+
+        <section class="detail-section" id="dev-delivery">
+          <h2>협업 서비스 dev 배포 <span class="detail-role">본인 담당</span></h2>
+          <p>협업 서비스의 dev 배포 설정과 스모크 테스트 절차를 추가했습니다. 12월 11일 칸반·캘린더·알림·문서 서비스의 Deployment가 각각 1/1 Ready이고 Argo CD 앱이 모두 Synced/Healthy인 것을 확인했습니다.</p>
+          <p>실제 회의 녹음·전사, Gmail 수신, Google Calendar 동기화는 이번 배포 확인 범위에서 제외했습니다.</p>
+          <ul class="evidence-links">
+            <li><a href="https://github.com/ktcloud-cloudnative-2026/team03-HelloCloud/pull/296">구현과 로컬 검증 PR #296</a></li>
+            <li><a href="https://github.com/ktcloud-cloudnative-2026/team03-HelloCloud/issues/295">dev 배포 확인 #295</a></li>
+          </ul>
+        </section>
+
+        <section class="detail-section" id="pod-recovery">
+          <h2>dev 문서 서비스 Pod 기동 복구 <span class="detail-role">본인 담당</span></h2>
+          <p>배포 직후 문서 서비스 Pod가 <code>CreateContainerConfigError</code> 상태로 멈췄습니다. 이미지에 <code>USER node</code>로 계정 이름만 지정해 Kubernetes가 <code>runAsNonRoot</code> 검사에서 비루트 사용자임을 확인할 수 없었습니다.</p>
+          <p>기존 node 계정의 UID와 GID를 Dockerfile에 <code>USER 1000:1000</code>으로 명시했습니다. 로컬 빌드 후 이미지의 <code>Config.User</code> 값을 확인했고, 후속 dev 배포에서 문서 서비스가 1/1 Ready로 복구됐습니다.</p>
+          <ul class="evidence-links">
+            <li><a href="https://github.com/ktcloud-cloudnative-2026/team03-HelloCloud/pull/326">이미지 수정 PR #326</a></li>
+            <li><a href="https://github.com/ktcloud-cloudnative-2026/team03-HelloCloud/issues/295">복구 확인 #295</a></li>
           </ul>
         </section>
 
@@ -126,6 +146,8 @@
         <a href="#istio">Istio 접근 정책</a>
         <a href="#load-test">팀 부하 비교와 운영 결정</a>
         <a href="#file-service">파일 서비스</a>
+        <a href="#dev-delivery">협업 서비스 dev 배포</a>
+        <a href="#pod-recovery">문서 Pod 기동 복구</a>
         <a href="#team-delivery">팀 CI와 운영 배포</a>
       </aside>
     </div>

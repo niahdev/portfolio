@@ -26,7 +26,7 @@
     <div class="wrap">
 <h1>OVHcloud VPS에 K3s로<br class="desktop-break"> ER-Dodge 배포</h1>
       <p class="project-context"><strong>ER-Dodge</strong><span>개인 프로젝트</span></p>
-      <p class="lead">ER-Dodge는 이터널 리턴 전적 분석 웹앱입니다. 개인 VPS에서 앱을 실행하고 공개 도메인의 HTTPS 요청을 연결했습니다.</p>
+      <p class="lead">ER-Dodge는 이터널 리턴 전적 분석 웹앱입니다. OVHcloud VPS의 K3s에 배포해 외부 HTTPS 응답을 확인했습니다. 현재는 운영을 종료했습니다.</p>
     </div>
   </section>
 
@@ -49,7 +49,7 @@
 
         <section class="detail-section" id="routing">
           <h2>공개 HTTPS 요청 연결</h2>
-          <p>Traefik Ingress가 <code>niah.site</code>의 HTTPS 요청을 받아 Kubernetes Service를 거쳐 ER-Dodge에 전달합니다.</p>
+          <p>Traefik Ingress가 <code>niah.site</code>의 HTTPS 요청을 받아 Kubernetes Service를 거쳐 ER-Dodge에 전달했습니다.</p>
           <figure class="flow-figure">
             <figcaption>niah.site 공개 요청 경로 <span class="diagram-hint">· 가로로 스크롤</span></figcaption>
             <div class="diagram-scroll" tabindex="0" role="region" aria-label="ER-Dodge HTTPS 요청 경로 도식">
@@ -105,7 +105,7 @@
           <p><time datetime="2026-12-06T18:11+09:00">2026.12.06 18:11 KST</time>에 외부에서 <code>curl</code>로 루트 경로에 GET 요청을 보내 HTTP 200을 확인했습니다.</p>
           <pre class="code-block"><code>GET https://niah.site/
 HTTP 200</code></pre>
-          <ul class="evidence-links"><li><a href="https://niah.site/">ER-Dodge 서비스 열기</a></li></ul>
+          <ul class="evidence-links"><li><a href="https://github.com/niahdev/er-dodge/blob/main/compose.yaml">컨테이너 실행 설정</a></li></ul>
         </section>
       </div>
       <aside class="detail-aside" aria-label="이 페이지의 내용">

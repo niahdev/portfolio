@@ -7,8 +7,8 @@ Public portfolio of Park Kunryul (박건률). The site is primarily in Korean.
 
 ## Projects
 
-- IdeaConnection: development Envoy Gateway migration to Argo CD, Istio access policy, and file service API: https://pt.niah.site/project-ideaconnection.html
-- ER-Dodge: OVHcloud VPS, K3s deployment, and Traefik HTTPS routing: https://pt.niah.site/project-er-dodge.html
+- IdeaConnection: development Envoy Gateway migration to Argo CD, Istio access policy, file service API, dev deployment and Pod recovery: https://pt.niah.site/project-ideaconnection.html
+- ER-Dodge (retired): OVHcloud VPS, K3s deployment, and Traefik HTTPS routing: https://pt.niah.site/project-er-dodge.html
 
 ## Incident records
 

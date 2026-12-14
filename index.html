@@ -26,8 +26,9 @@
   <section class="wrap home-hero" aria-labelledby="home-title">
     <div class="hero-copy">
       <h1 id="home-title">박건률</h1>
-      <p class="home-discipline">클라우드·인프라 포트폴리오</p>
-      <p class="home-intro">KT Cloud TECH UP 팀 프로젝트에서 개발 클러스터의 Gateway 이관과 서비스 간 접근 제어를 맡았습니다. 개인 프로젝트로는 OVHcloud VPS에 K3s를 구성해 웹서비스를 배포했습니다.</p>
+      <p class="home-discipline">신입 DevOps · 클라우드 인프라</p>
+      <p>4년제 컴퓨터공학 졸업</p>
+      <p class="home-intro">KT Cloud TECH UP 팀 프로젝트에서 개발 클러스터의 Gateway를 Argo CD로 이관하고 서비스 간 접근 정책을 구성했습니다. 개인 프로젝트로는 OVHcloud VPS에 K3s를 구성해 웹서비스를 배포했습니다.</p>
       <a class="btn primary" href="#work">대표 프로젝트 보기</a>
     </div>
 
@@ -66,10 +67,10 @@
     <div class="work-grid">
       <article class="work-card work-idea" id="ideaconnection">
         <div class="work-identity"><h3><a href="./project-ideaconnection.html">IdeaConnection</a></h3><p class="work-context">KT Cloud TECH UP 팀 프로젝트</p></div>
-        <p class="work-summary">개발 환경의 Envoy Gateway를 기존 리소스 재생성 없이 Argo CD 관리로 이관했습니다. 첫 동기화에서 CRD 크기 제한으로 실패한 뒤 서버 측 적용으로 전환하고, 기존 리소스 보존과 웹·인증 경로의 응답을 확인했습니다.</p>
+        <p class="work-summary">개발 환경의 Envoy Gateway를 기존 리소스 재생성 없이 Argo CD 관리로 이관했습니다. 첫 동기화에서 CRD의 annotation 크기 제한에 걸려 서버 측 적용으로 전환했습니다. 이관 전후 리소스 62개의 UID와 설정이 같은지 확인했습니다.</p>
         <div class="work-footer">
           <a href="./project-ideaconnection.html" aria-label="IdeaConnection 프로젝트 상세">프로젝트 상세</a>
-          <a href="https://github.com/ktcloud-cloudnative-2026/team03-HelloCloud/pull/86">Gateway 이관 PR</a>
+          <a href="https://github.com/ktcloud-cloudnative-2026/team03-HelloCloud/pull/87">이관 검증 PR #87</a>
         </div>
       </article>
 
@@ -91,8 +92,9 @@
         <a class="section-link" href="./incidents/">전체 기록</a>
       </div>
       <ul class="index-list">
+        <li><a href="./project-ideaconnection.html#pod-recovery"><div><h3>dev 문서 서비스 Pod 기동 복구</h3><p>컨테이너 실행 계정을 숫자 UID/GID로 지정해 비루트 사용자 검사를 통과했습니다.</p></div><span aria-hidden="true">→</span></a></li>
         <li><a href="./incidents/ovh-ssh-key-recovery/"><div><h3>OVH VPS SSH 키 인증 복구</h3><p>웹 콘솔에서 공개키를 다시 등록해 로컬 SSH 접속을 복구했습니다.</p></div><span aria-hidden="true">→</span></a></li>
-        <li><a href="./incidents/ffmpeg-concurrency/"><div><h3>FFmpeg 동시 실행 제한</h3><p>GIF 변환 요청을 작업 큐로 보내고 동시 실행 수를 제한했습니다.</p></div><span aria-hidden="true">→</span></a></li>
+        <li><a href="./incidents/ffmpeg-concurrency/"><div><h3>gif_lower · FFmpeg 동시 실행 제한</h3><p>GIF 변환 요청을 작업 큐로 보내고 동시에 실행하는 작업을 기본 2개로 제한했습니다.</p></div><span aria-hidden="true">→</span></a></li>
       </ul>
     </div>
   </section>
