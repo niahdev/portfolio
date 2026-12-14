@@ -69,7 +69,6 @@
 .er-mock :is(td,th) { text-align: right; padding: 6px 0; border-bottom: 1px solid #392e49; }
 .er-mock th:first-child { text-align: left; }
 .er-mock td:first-of-type { color: #c9acff; font-weight: bold; }
-.tour-note { margin-top: 10px; font-size: 14px; color: var(--muted); }
 @media (max-width: 760px) {
   .tour-track article { grid-template-columns: minmax(0,1fr); padding: 20px; align-content: center; }
   .tour-track p { font-size: 15px; }
