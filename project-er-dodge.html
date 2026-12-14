@@ -3,9 +3,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="OVHcloud VPS의 K3s에 ER-Dodge를 배포하고 Traefik으로 공개 HTTPS 요청을 연결한 기록">
+  <meta name="description" content="ER-Dodge 1인 개발과 운영 기록. OVHcloud VPS 접속 설정부터 K3s 배포, HTTPS 검증과 운영 종료까지 정리했습니다.">
   <meta name="theme-color" content="#f7f9fc">
-  <title>OVHcloud VPS에 K3s로 ER-Dodge 배포 | 박건률</title>
+  <title>ER-Dodge 개발부터 운영 종료까지 | 박건률</title>
   <link rel="canonical" href="https://pt.niah.site/project-er-dodge.html">
   <link rel="stylesheet" href="./portfolio.css?v=20261206d">
 </head>
@@ -24,27 +24,52 @@
 <main id="main-content" tabindex="-1">
   <section class="detail-hero">
     <div class="wrap">
-<h1>OVHcloud VPS에 K3s로<br class="desktop-break"> ER-Dodge 배포</h1>
-      <p class="project-context"><strong>ER-Dodge</strong><span>개인 프로젝트</span></p>
-      <p class="lead">ER-Dodge는 이터널 리턴 전적 분석 웹앱입니다. OVHcloud VPS의 K3s에 배포해 외부 HTTPS 응답을 확인했습니다. 현재는 운영을 종료했습니다.</p>
+<h1>ER-Dodge<br class="desktop-break"> 개발부터 운영 종료까지</h1>
+      <p class="project-context"><strong>ER-Dodge</strong><span>1인 개발 · 인프라 구축 · 운영 종료</span></p>
+      <p class="lead">게임 닉네임을 입력해 이터널 리턴 전적을 분석하는 웹앱을 만들었습니다. 앱 개발부터 Ubuntu 서버 관리, 컨테이너 배포와 외부 HTTPS 확인까지 혼자 맡았습니다.</p>
     </div>
   </section>
 
   <div class="detail-content">
     <div class="wrap detail-layout">
       <div class="detail-main">
+        <section class="detail-section" id="server">
+          <h2>OVHcloud VPS 접속 환경 구성</h2>
+          <p>OVHcloud VPS에서 Ubuntu를 사용했습니다. 로컬 PC의 개인키와 짝을 이루는 공개키를 서버의 ubuntu 계정에 등록하고 SSH로 접속해 배포 파일을 관리했습니다.</p>
+          <p>VPS를 관리하던 중 22번 포트에 연결된 뒤에도 <code>Permission denied (publickey)</code>가 발생했습니다. 배포용 키를 따로 지정해도 인증이 거부돼 OVHcloud 웹 콘솔로 접속해 공개키를 다시 등록했습니다.</p>
+          <p>같은 계정으로 SSH 세션을 새로 열고 홈 디렉터리에서 파일을 쓸 수 있는지 확인한 뒤 배포 작업을 이어갔습니다.</p>
+          <ul class="evidence-links"><li><a href="./incidents/ovh-ssh-key-recovery/">SSH 접속 복구 과정</a></li></ul>
+        </section>
+
         <section class="detail-section" id="package">
           <h2>컨테이너 패키징</h2>
-          <p>Node.js 앱을 Dockerfile로 컨테이너 이미지에 패키징했습니다.</p>
+          <p>웹 요청은 Node.js가 처리하고 게임 통계는 Python 스크립트로 수집했습니다. 두 작업이 같은 컨테이너에서 실행되도록 Node.js 22 Alpine 이미지에 Python 3을 추가했습니다.</p>
+          <pre class="code-block"><code>FROM node:22-alpine
+
+WORKDIR /app
+
+RUN apk add --no-cache python3
+
+COPY . .
+
+EXPOSE 8888
+
+ENV HOST=0.0.0.0
+ENV PORT=8888
+ENV PYTHON_BIN=python3
+
+CMD ["node", "server.mjs"]</code></pre>
+          <p>컨테이너 외부에서 들어오는 요청도 받도록 서버를 <code>0.0.0.0:8888</code>에서 실행했습니다. Compose에서는 환경변수를 .env에서 불러오고 통계 파일을 호스트의 data 디렉터리에 보관했습니다.</p>
           <ul class="evidence-links">
             <li><a href="https://github.com/niahdev/er-dodge/blob/main/Dockerfile">Dockerfile</a></li>
+            <li><a href="https://github.com/niahdev/er-dodge/blob/main/compose.yaml">Compose 설정</a></li>
             <li><a href="https://github.com/niahdev/er-dodge">소스 코드</a></li>
           </ul>
         </section>
 
         <section class="detail-section" id="cluster">
           <h2>K3s에 배포</h2>
-          <p>OVHcloud VPS에서 K3s를 구성했습니다. 앱 컨테이너는 Kubernetes Deployment로 실행하고, Ingress가 앱 Pod로 요청을 전달할 수 있도록 Service를 연결했습니다.</p>
+          <p>VPS에 K3s를 설치한 뒤 Deployment로 앱 컨테이너를 실행했습니다. Pod가 교체돼도 Ingress가 같은 이름으로 앱을 찾을 수 있도록 앞에 Kubernetes Service를 두었습니다.</p>
         </section>
 
         <section class="detail-section" id="routing">
@@ -105,15 +130,22 @@
           <p><time datetime="2026-12-06T18:11+09:00">2026.12.06 18:11 KST</time>에 외부에서 <code>curl</code>로 루트 경로에 GET 요청을 보내 HTTP 200을 확인했습니다.</p>
           <pre class="code-block"><code>GET https://niah.site/
 HTTP 200</code></pre>
-          <ul class="evidence-links"><li><a href="https://github.com/niahdev/er-dodge/blob/main/compose.yaml">컨테이너 실행 설정</a></li></ul>
+          <p>이 요청으로 외부에서 도메인을 통해 루트 경로까지 접근할 수 있음을 확인했습니다.</p>
+        </section>
+
+        <section class="detail-section" id="shutdown">
+          <h2>공개 운영을 종료한 이유</h2>
+          <p>같은 VPS에 다른 서비스를 배포할 공간을 확보하기 위해 niah.site에서 운영하던 ER-Dodge를 직접 내렸습니다. 위의 HTTPS 응답은 운영 당시 확인한 기록입니다.</p>
         </section>
       </div>
       <aside class="detail-aside" aria-label="이 페이지의 내용">
         <b>목차</b>
+        <a href="#server">OVHcloud와 SSH 설정</a>
         <a href="#package">컨테이너 패키징</a>
         <a href="#cluster">K3s 배포</a>
         <a href="#routing">HTTPS 연결과 Ingress 설정</a>
         <a href="#verification">외부 응답 기록</a>
+        <a href="#shutdown">운영 종료 이유</a>
       </aside>
     </div>
   </div>
